@@ -7,8 +7,6 @@ These commands can be executed by everyone.
 - `!!/alive` or `!!/live` — Replies a random message taken from a list so you can see that SmokeDetector is still running. 
 - `!!/status` — Shows the UTC date when SmokeDetector started running.
 - `!!/ms-status` — Shows the status of metasmoke. If SmokeDetector is unable to communicate with metasmoke, then SmokeDetector will assume that metasmoke is down and continue processing posts and reporting them into chat without attempting to communicate with metasmoke.
-- `!!/ms-up` — Instructs SmokeDetector that metasmoke is up. SmokeDetector will attempt to communicate with metasmoke. This is the normal, default state.
-- `!!/ms-down` — Instructs SmokeDetector that metasmoke is down. SmokeDetector will not attempt to communicate with metasmoke.
 - `!!/rev` or `!!/ver` — Shows the running Git revision.
 - `!!/help`, `!!/info`, `!!/commands` — Shows a small help message about SmokeDetector.
 - `!!/apiquota` — Shows the remaining API quota of SmokeDetector.
@@ -65,6 +63,8 @@ These commands require [privileges](https://charcoal-se.org/smokey/Privileges#sm
 - `!!/unblock` — Unblock SmokeDetector manually, resetting global block only.
 - `!!/unblock <room_id>` — Unblock SmokeDetector manually in the specific room.
 - `!!/invite <room_id> <roles separated by commas...>` - Temporarily invites SmokeDetector to the given room on the current site. Roles are the same as in `rooms.yml`.
+- `!!/ms-up` — Instructs SmokeDetector that metasmoke is up. SmokeDetector will attempt to communicate with metasmoke. This is the normal, default state.
+- `!!/ms-down` — Instructs SmokeDetector that metasmoke is down. SmokeDetector will not attempt to communicate with metasmoke.
 - `!!/stopflagging` - An emergency measure to immediately disable all autoflagging. Once disabled, autoflagging can only be re-enabled by an Admin.
 
 ### Blacklists, watchlists, and the user-whitelist
