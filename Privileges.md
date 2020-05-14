@@ -128,7 +128,7 @@ They can:
 
 ### MS Developer (MS)
 
-Only available to our benevolent dictators Art, thesecretmaster, Undo, and Thomas Ward. Only Undo can grant this privilege level, by editing the database directly from the console.
+Only available to our benevolent dictators Art, thesecretmaster, Undo, and Thomas Ward (who runs the MS infrastructure on behalf of the benevolent dictators). Only Undo can grant this privilege level, by editing the database directly from the console.
 
 * Can see production logs
 * Can deploy metasmoke
