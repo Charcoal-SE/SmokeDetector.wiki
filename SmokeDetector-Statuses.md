@@ -4,6 +4,10 @@ SmokeDetector can restart into one of three different statuses:
 * Standby mode
 * Reverted mode
 
+## Standard mode
+
+This is the default mode a SmokeDetector instance will be in when started.
+
 ## Standby mode
 
 SmokeDetector can be run in standby mode as a backup copy, just in case the main Smokey breaks down.
