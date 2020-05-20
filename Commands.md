@@ -20,7 +20,7 @@ These commands can be executed by everyone.
 - `!!/whois admin` — Replies with a list of admins (and who's currently in the room).
 - `!!/whois blacklister` — Replies with a list of blacklisters (and who's currently in the room). Aliases for `blacklister` include: `blacklist_manger`, `blacklisters`, `code_admin`, and `codeadmins`.
 - `!!/amiprivileged` — Lets you know if you are in the list of privileged users
-- `!!/amicodeprivileged` — Lets you know whether or not you have code privileges (i.e. you can blacklist without approval)
+- `!!/amiblacklistprivileged` — Lets you know whether or not you have blacklist manager privileges (i.e. you can blacklist without approval)
 - `!!/notify <chatroom_ID_number> <site_domain>` — Tells SmokeDetector to ping you, in the given chatroom, when a post is reported on the given site.  
   Example:  `!!/notify- 89 parenting.stackexchange.com`  
   Note: Please use the squelch suffix (`-`) and avoid spamming the chat room with too many requests. See [this chat message](http://chat.meta.stackexchange.com/transcript/message/4157790#4157790) and the surrounding context.  
