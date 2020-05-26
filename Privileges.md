@@ -117,6 +117,7 @@ They can:
 * View, edit, enable/disable and delete other users' autoflagging conditions
 * Invalidate autoflagging API tokens in the event of an emergency
 * Edit global autoflagging settings (e.g. enabled/disabled, min accuracy and post count, dry run, and max flags - note that the latter is also hard-coded for extra security)
+* Re-enable autoflagging if it's been stopped with the `!!/stopflagging` command
 * Edit metasmoke site settings
 * Edit and delete abuse reports & contacts
 * Edit and delete comments
