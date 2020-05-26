@@ -31,7 +31,7 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
 ### Universal, cross site reports are sent to:
 
  - [Charcoal HQ](http://chat.stackexchange.com/rooms/11540/charcoal-hq)
- - [Tavern on the Meta](http://chat.meta.stackexchange.com/rooms/89/tavern-on-the-meta) (undeleted posts with a 5-minute delay, excluding Stack Overflow reports and some detection reasons). 
+ - [Tavern on the Meta](http://chat.meta.stackexchange.com/rooms/89/tavern-on-the-meta) (non-deleted posts with a 5-minute delay, excluding Stack Overflow reports, some detection reasons, and posts with false-positive feedback). 
  - [The Fire Department](https://chat.meta.stackexchange.com/rooms/1181/the-fire-department)
 
 ### Commands are accepted from:
