@@ -53,7 +53,7 @@ Read the code of the existing checks in [`findspam.py`](https://github.com/Charc
 
 The prototype of the master Rule Creator™ function is
 
-> **create_post**(reason, regex=None, **kwargs)
+> **create_rule**(reason, regex=None, **kwargs)
 
 Accepted keyword arguments are:
 
