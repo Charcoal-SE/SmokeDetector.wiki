@@ -7,7 +7,8 @@ These commands can be executed by everyone.
 - `!!/alive` or `!!/live` — Replies a random message taken from a list so you can see that SmokeDetector is still running. 
 - `!!/status` — Shows the UTC date when SmokeDetector started running.
 - `!!/ms-status` — Shows the status of metasmoke. If SmokeDetector is unable to communicate with metasmoke, then SmokeDetector will assume that metasmoke is down and continue processing posts and reporting them into chat without attempting to communicate with metasmoke.
-  - Note that the failure count provided by `!!/ms-status` is not the same as that used in auto status switch. The former counts all consecutive metasmoke connection failures, and will become zero upon success. The latter, however, only counts metasmoke status ping successes/failures, which is performed once per minute, and goes both positive and negative, while a negative value indicates consecutive successes. There is currently no way to get the value of the latter counter. If there are good reasons this should be implemented, complain in chat.
+- `!!/ping-failure-counter`, `!!/ping-failure` `!!/internal-counter`, `!!/counter` - Shows the counter value used for metasmoke status auto switch. A negative value indicates consecutive successes while a positive value indicates consecutive failures. This is to be distinguished with the failure count shown by `!!/ms-status`.
+- `!!/stat` - Shows post scanning statistics.
 - `!!/rev` or `!!/ver` — Shows the running Git revision.
 - `!!/help`, `!!/info`, `!!/commands` — Shows a small help message about SmokeDetector.
 - `!!/apiquota` — Shows the remaining API quota of SmokeDetector.
