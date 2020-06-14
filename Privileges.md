@@ -79,6 +79,7 @@ Given to people who have contributed to Charcoal in a significant way. This sign
 Benefits include:
 * Increased autoflagging frequency (see [this](https://charcoal-se.org/smokey/Set-Up-Autoflagging#i-opted-in-but-i-dont-see-any-flags) page for details)
 * Access to the [SQL](https://metasmoke.erwaysoftware.com/data/sql) and [JavaScript](https://metasmoke.erwaysoftware.com/data) data explorers
+* Ability to download [database dumps](https://metasmoke.erwaysoftware.com/dumps)*
 * Can create [new announcements](https://metasmoke.erwaysoftware.com/announcements/new) (please don't use this if you don't know what you're doing)
 * Can edit domain records, and add/edit domain tags
 * Can create abuse reports & contacts and change their statuses
