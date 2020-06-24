@@ -14,7 +14,7 @@ These commands can be executed by everyone.
 - `!!/apiquota` — Shows the remaining API quota of SmokeDetector.
 - `!!/queuestatus` — Shows the queue status of BodyFetcher.
 - `!!/blame` — Chooses randomly from a list of people who have talked recently in the room.
-- `!!/lick`, `!!/wut`, `!!/coffee`, `!!/tea`, and `!!/brownie` — better versions of `!!/alive`, aka 'fun' commands.
+- `!!/lick`, `!!/wut`, `!!/coffee`, `!!/tea`, and `!!/brownie` — better versions of `!!/alive`, aka "fun" commands.
 - `!!/location` — Replies with the current location, as set in the `config` file.
 - `!!/test site=<site_domain> <string>` — Runs `<string>` against the filter as if it appeared in a question title, body, or username. To test specifically, use `!!/test-a` for answer, `!!/test-q` for question body, `!!/test-t` for title, or `!!/test-u` for username. Note that the site is optional. If site is present, the command will use filters for that site.
 - `!!/isblu`, `!!/iswlu` — Checks if a user is blacklisted/whitelisted. Two formats are accepted: `<profile_URL>` or `<user_ID> <site_name>`
@@ -70,8 +70,10 @@ These commands require [privileges](https://charcoal-se.org/smokey/Privileges#sm
 - `!!/stopflagging` - An emergency measure to immediately disable all autoflagging. Once disabled, autoflagging can only be re-enabled by an Admin.
 
 ### Blacklists, watchlists, and the user-whitelist
+
 #### User-blacklist and user-whitelist
 The user-blacklist and user-whitelist are maintained *per SmokeDetector instance*. The SmokeDetector instances do not share these lists between themselves. Thus, if the SmokeDetector instance is switched, the new instance will only have a record of the entries on these lists which were added/removed while that instance was active.
+
 ##### User-blacklist
 The user-blacklist is a dynamic list of users which will have any post of theirs reported by SmokeDetector anytime one of their posts is scanned. Users are primarily added to the user-blacklist when someone gives <code>tp<b>u</b></code> feedback to a post the user has authored. Users are automatically removed from the user-blacklist when `fp` feedback is given for a post they have authored. Users can also be explicitly added or removed with the following commands:
 - `!!/addblu <profile_URL>` or `!!/addblu <user_ID> <site_name>` — Adds a user to the user-blacklist (this means that any post by this user will be reported when scanned).
@@ -114,6 +116,8 @@ The `-number` blacklist and watchlist are lists of numbers that are tested again
 - `!!/unblacklist <regex>` or `!!/unblacklist <number text>` - Similar to `unwatch`, removes a previously-added regular expression from the blacklists and/or a number from the number blacklist. Only blacklisters can use this command. It will only accept an exact match to a regular expression in the blacklists and/or an exact match to a number in the number blacklist.
 - `!!/approve <PR number>` - Only blacklisters can use this command. It allows you to approve without leaving the chat a pull request which was automatically created for watches/blacklists by non-blacklisters users.
 - `!!/bisect <text>` - Test the text against all of the blacklist and watchlist entries and report which entries match.
+
+  Additionally, you can clone this project locally and use the command `./util.py bisect "<string>"` for local testing.
 
 ## Privileged commands as reply
 
