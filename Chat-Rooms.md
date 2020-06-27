@@ -12,7 +12,7 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
  - **Interpersonal Skills:** [The Awkward Silence](https://chat.stackexchange.com/rooms/61165/the-awkward-silence)
  - **Japanese Language:** [Japanese Language general room](https://chat.stackexchange.com/rooms/511/japanese-language)
  - **Magento:** [Charcoal SmokeDetector Reports](http://chat.stackexchange.com/rooms/47869/charcoal-smokedetector-reports)
- - **Mathematics:** [C.R.U.D.E.](http://chat.stackexchange.com/rooms/2165/c-r-u-d-e)
+ - **Mathematics:** [CURED](http://chat.stackexchange.com/rooms/2165/c-r-u-d-e)
  - **Mi Yodeya:** [V'dibarta Bam](http://chat.stackexchange.com/rooms/468/vdibarta-bam)
  - **Money:** [Smoke Detector](http://chat.stackexchange.com/rooms/35068/smoke-detector)
  - **Parenting:** [Parenting](http://chat.stackexchange.com/rooms/388/parenting)
