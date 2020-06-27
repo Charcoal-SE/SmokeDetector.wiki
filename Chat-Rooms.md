@@ -48,6 +48,7 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
  - [The Restaurant at the End of the Universe](https://chat.stackexchange.com/rooms/58631/the-restaurant-at-the-end-of-the-universe) (commands from moderators only)
  - [The Terminal](https://chat.stackexchange.com/rooms/84778/the-terminal) (commands from moderators only)
  - [U&L HNQ & SmokeDetector room](https://chat.stackexchange.com/rooms/96491/ul-hnq-smokedetector-room) (commands from moderators only)
+ - [Smoke Detector Reports](https://chat.stackexchange.com/rooms/109841/smoke-detector-reports) (commands from moderators only)
 
 ### SmokeDetector also uses
  - [Socket Science](https://chat.stackexchange.com/rooms/84821/socket-science) (for direct communication between instances; currently disabled)
