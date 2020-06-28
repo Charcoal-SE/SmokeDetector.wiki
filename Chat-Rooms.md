@@ -37,7 +37,7 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
  - [Tavern on the Meta](http://chat.meta.stackexchange.com/rooms/89/tavern-on-the-meta)* (excluding Stack Overflow reports)
  - [The Fire Department](https://chat.meta.stackexchange.com/rooms/1181/the-fire-department)
 
-\* Sites with an asterisk above have a 5-minute delay before posting reports, and if the post is deleted or has false-positive feedback within the waiting period, it is not posted. Reports caught solely with "experimental" detection reasons (e.g. watched keywords) are not posted.
+\* Rooms with an asterisk above have a 5-minute delay before posting reports, and if the post is deleted or has false-positive feedback within the waiting period, it is not posted. Reports caught solely with "experimental" detection reasons (e.g. watched keywords) are not posted.
 
 ### Commands are accepted from:
 
