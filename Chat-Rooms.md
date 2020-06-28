@@ -28,16 +28,20 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
  - **The Workplace:** [No Smoking in the Office](https://chat.stackexchange.com/rooms/106445/no-smoking-in-the-office)
  - **Travel:** [Smoke Detector Reports](https://chat.stackexchange.com/rooms/109841/smoke-detector-reports)
  - **Unix & Linux:** [U&L HNQ & SmokeDetector room](https://chat.stackexchange.com/rooms/96491/ul-hnq-smokedetector-room)
- - **All international sites**: [The Terminal](https://chat.stackexchange.com/rooms/84778/the-terminal)
+ - **All international sites**: [The Terminal](https://chat.stackexchange.com/rooms/84778/the-terminal)*
 <!-- - **:** [](http://chat.stackexchange.com/rooms/)-->
 
 ### Universal, cross site reports are sent to:
 
  - [Charcoal HQ](http://chat.stackexchange.com/rooms/11540/charcoal-hq)
- - [Tavern on the Meta](http://chat.meta.stackexchange.com/rooms/89/tavern-on-the-meta) (non-deleted posts with a 5-minute delay, excluding Stack Overflow reports, some detection reasons, and posts with false-positive feedback). 
+ - [Tavern on the Meta](http://chat.meta.stackexchange.com/rooms/89/tavern-on-the-meta)* (excluding Stack Overflow reports)
  - [The Fire Department](https://chat.meta.stackexchange.com/rooms/1181/the-fire-department)
 
+\* Sites with an asterisk above have a 5-minute delay before posting reports, and if the post is deleted or has false-positive feedback within the waiting period, it is not posted. Reports caught solely with "experimental" detection reasons (e.g. watched keywords) are not posted.
+
 ### Commands are accepted from:
+
+#### Moderators and privileged users:
 
  - [Charcoal HQ](http://chat.stackexchange.com/rooms/11540/charcoal-hq)
  - [Tavern on the Meta](http://chat.meta.stackexchange.com/rooms/89/tavern-on-the-meta)
@@ -45,10 +49,13 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
  - [SOBotics](https://chat.stackoverflow.com/rooms/111347/sobotics)
  - [The Fire Department](https://chat.meta.stackexchange.com/rooms/1181/the-fire-department)
  - [Charcoal Test](https://chat.stackexchange.com/rooms/65945/charcoal-test)
- - [The Restaurant at the End of the Universe](https://chat.stackexchange.com/rooms/58631/the-restaurant-at-the-end-of-the-universe) (commands from moderators only)
- - [The Terminal](https://chat.stackexchange.com/rooms/84778/the-terminal) (commands from moderators only)
- - [U&L HNQ & SmokeDetector room](https://chat.stackexchange.com/rooms/96491/ul-hnq-smokedetector-room) (commands from moderators only)
- - [Smoke Detector Reports](https://chat.stackexchange.com/rooms/109841/smoke-detector-reports) (commands from moderators only)
+
+#### Moderators only:
+
+ - [The Restaurant at the End of the Universe](https://chat.stackexchange.com/rooms/58631/the-restaurant-at-the-end-of-the-universe)
+ - [The Terminal](https://chat.stackexchange.com/rooms/84778/the-terminal)
+ - [U&L HNQ & SmokeDetector room](https://chat.stackexchange.com/rooms/96491/ul-hnq-smokedetector-room)
+ - [Smoke Detector Reports](https://chat.stackexchange.com/rooms/109841/smoke-detector-reports)
 
 ### SmokeDetector also uses
  - [Socket Science](https://chat.stackexchange.com/rooms/84821/socket-science) (for direct communication between instances; currently disabled)
