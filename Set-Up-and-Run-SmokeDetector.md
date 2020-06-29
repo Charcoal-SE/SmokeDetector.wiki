@@ -79,9 +79,10 @@ when running from `nocrash.py`, `ws.py` will automatically be restarted.
 #### `nocrash.py`
 `nocrash.py` is the controlling Python code for SmokeDetector. It runs `ws.py`, which is the SD instance, in a subprocess and restarts the SD instance when it stops. `ws.py` may stop as the result of various chat `!!/` commands, or do to errors. The syntax for `nocrash.py` is:
 
-    nocrash.py [standby] [--loglevel=(debug|info|warning|error)]
+    nocrash.py [standby] [--loglevel=(debug|info|warning|error)] [no_se_activity_scan]
 
 The `standby` option starts the SD instance in [standby mode](https://github.com/Charcoal-SE/SmokeDetector/wiki/SmokeDetector-Statuses#standby-mode).
 
+The `no_se_activity_scan` option causes the SD instance not to watch the SE WebSocket for new posts, even when the instance is active. This gives you an SD instance which will listen for commands in chat, but won't be scanning for new posts, other than ones you `!!/scan` or `!!/report`.
 
 <sub>Portions of this page were taken from [README.md](https://github.com/Charcoal-SE/SmokeDetector/blob/master/README.md).</sub>
