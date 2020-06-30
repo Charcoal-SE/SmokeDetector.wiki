@@ -205,3 +205,9 @@ You can also put a digit in front of a command so that the command will apply as
 - `sd 2tpu` = `sd tpu tpu`
 - `sd 2tpu 3fpu` = `sd tpu tpu fpu fpu fpu`
 - `sd 2- fp` = `sd - - fp`
+
+You can also use shortcut commands for standard commands starting with `!!/`
+by prefixing it with `sdc `.
+
+Example:  
+`sdc alive`
