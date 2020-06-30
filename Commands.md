@@ -1,5 +1,15 @@
 This wiki page contains a list of commands and their explanation.
 
+## Executing commands and giving feedback
+SmokeDetector commands and feedback are provided to SmokeDetector as chat messages in one of the rooms in which SmokeDetector is listening for commands (see the [list of chat rooms](https://charcoal-se.org/smokey/Chat-Rooms)). Feedback can be given either as a [reply to a post](#user-content-privileged-commands-as-reply), or using [the `sd` prefix](#user-content-shortcut-commands) in a message which is not a reply. Commands are in the format `!!/<command text>` or `sdc <command text>`, which are entered in new chat messages, not as replies.
+
+In order to keep this list of commands more concise, SmokeDetector commands are listed here in their `!!/<command text>` form, but all of them are able to be used with the `sdc <command text>` syntax.
+
+As an example, the following two commands are equivalent:
+```
+!!/alive
+sdc alive
+```
 ## Commands for everyone
 
 These commands can be executed by everyone.
@@ -205,9 +215,3 @@ You can also put a digit in front of a command so that the command will apply as
 - `sd 2tpu` = `sd tpu tpu`
 - `sd 2tpu 3fpu` = `sd tpu tpu fpu fpu fpu`
 - `sd 2- fp` = `sd - - fp`
-
-You can also use shortcut commands for standard commands starting with `!!/`
-by prefixing it with `sdc `.
-
-Example:  
-`sdc alive`
