@@ -83,8 +83,6 @@ Benefits include:
 * Can edit domain records, and add/edit domain tags
 * Can create abuse reports & contacts and change their statuses
 
-<sup>* Although downloading database dumps is restricted to core users, you're welcome to distribute them onwards to other people who ask for them too.</sup>
-
 ### GitHub push privileges a.k.a. proper code admin (GH)
 
 These people have collaborator access on GitHub. 
