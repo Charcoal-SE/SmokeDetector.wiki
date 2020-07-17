@@ -25,7 +25,6 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
  - **Science Fiction & Fantasy:** [The Restaurant at the End of the Universe](https://chat.stackexchange.com/rooms/58631/the-restaurant-at-the-end-of-the-universe)
  - **Science Fiction & Fantasy:** [SFF community cleanup room](https://chat.stackexchange.com/rooms/59281/sff-community-cleanup-room)
  - **Stack Apps:** [Stack Apps](https://chat.stackexchange.com/rooms/27/stack-apps)
- - **The Workplace:** [No Smoking in the Office](https://chat.stackexchange.com/rooms/106445/no-smoking-in-the-office)
  - **Travel:** [Smoke Detector Reports](https://chat.stackexchange.com/rooms/109841/smoke-detector-reports)
  - **Unix & Linux:** [U&L HNQ & SmokeDetector room](https://chat.stackexchange.com/rooms/96491/ul-hnq-smokedetector-room)
  - **All international sites**: [The Terminal](https://chat.stackexchange.com/rooms/84778/the-terminal)*
