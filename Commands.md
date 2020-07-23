@@ -37,6 +37,7 @@ These commands can be executed by everyone.
   Example:  `!!/notify- 89 parenting.stackexchange.com`  
   Note: Please use the squelch suffix (`-`) and avoid spamming the chat room with too many requests. See [this chat message](http://chat.meta.stackexchange.com/transcript/message/4157790#4157790) and the surrounding context.  
   Note 2: The list of who to notify is maintained separately by each SmokeDetector instance. This means that if the active instance is switched to a different one, you will need to run a `!!/notify-` command again, if you haven't previously done so for the newly active SmokeDetector instance.
+  Note 3: Please also note that it is **your responsibility** to remain pingable in the requested room. i.e. entering the specific room every 7 days otherwise a `@` ping will not work. 
 - `!!/unnotify <chatroom_ID_number> <site_domain>` — Cancels the previously set notification.  Also, accepts the silent mode suffix&nbsp;(`-`).
 - `!!/unnotify-all` - Removes all notifications.
 - `!!/willbenotified <chatroom_ID_number> <site_domain>` — Reports whether you will be pinged, in the given room, about spam on the given site.
