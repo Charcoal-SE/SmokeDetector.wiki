@@ -48,6 +48,10 @@ This privilege level allows you to:
 
 Technically, this privilege is granted in the Smoke Detector source code by adding the user's numeric account ID to the `privileged_users` list for the room in question.  When this is in place, the `!!/amiprivileged` chat command will cause Smoke Detector to reply "✓ You are a privileged user".
 
+### Flagger (MS)
+Everyone who signs up to metasmoke gets this by default (unless that's turned off, which it usually isn't).
+* Allows you to set up your account so that it will be used for autoflagging
+
 ### Reviewer (MS)
 Everyone who has SmokeDetector privileges is eligible to get the reviewer role. However, this process is not automatic, so you will need to [sign up for a metasmoke account](https://metasmoke.erwaysoftware.com/users/sign_up) so that an admin can grant it to you. 
 
@@ -58,11 +62,6 @@ This allows you to:
 * Overwrite and invalidate your own feedback
 * Use the [autoflagging conditions sandbox](https://metasmoke.erwaysoftware.com/flagging/conditions/sandbox)
 * Add comments to posts from metasmoke
-
-### Flagger (MS)
-Everyone who signs up to metasmoke gets this by default (unless that's turned off, which it usually isn't).
-* Allows you to set up your account so that it will be used for autoflagging
-
 
 ### Blacklist manager a.k.a. code admin or blacklister (MS)
 
