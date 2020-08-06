@@ -2,10 +2,10 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
 
 ### Site-specific reports are sent to:
 
- - **Ask Ubuntu:** [Raiders of the Lost Downboat](https://chat.stackexchange.com/rooms/3877/raiders-of-the-lost-downboat)
+ - **Ask Ubuntu:** [Raiders of the Lost Downboat](https://chat.stackexchange.com/rooms/3877/raiders-of-the-lost-downboat) ** ***
+ - **Arts & Crafts:** [The Studio](https://chat.stackexchange.com/rooms/38932/the-studio)
  - **Arqade:** [Chat Restricted](https://chat.stackexchange.com/rooms/109836/chat-restricted)
  - **Bitcoin:** [mempool](http://chat.stackexchange.com/rooms/8089/mempool)
- - **Crafts:** [The Studio](https://chat.stackexchange.com/rooms/38932/the-studio)
  - **English Language & Usage:** [English Language & Usage](http://chat.stackexchange.com/rooms/95/english-language-usage)
  - **English Language Learners:** [Language Overflow](https://chat.stackexchange.com/rooms/24938/language-overflow)
  - **Ethereum:** [Whisper](http://chat.stackexchange.com/rooms/34620/whisper)
@@ -19,24 +19,32 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
  - **Parenting:** [Parenting](http://chat.stackexchange.com/rooms/388/parenting)
  - **Role-playing Games**: [RPG General Chat](http://chat.stackexchange.com/rooms/11/rpg-general-chat)
  - **Spanish Language:** [La Tertulia](https://chat.stackexchange.com/rooms/46061/la-tertulia)
- - **Stack Overflow:** [SO Close Vote Reviewers](http://chat.stackoverflow.com/rooms/41570/so-close-vote-reviewers), [SOBotics](https://chat.stackoverflow.com/rooms/111347/sobotics)
+ - **Stack Apps:** [Stack Apps](https://chat.stackexchange.com/rooms/27/stack-apps)
+ - **Stack Overflow:** [SO Close Vote Reviewers](http://chat.stackoverflow.com/rooms/41570/so-close-vote-reviewers) *** ****
  - **Stack Overflow:** [SOBotics](http://chat.stackexchange.com/rooms/111347/sobotics)
  - **Stack Overflow in Russian:** [Ru.SO General Room](http://chat.stackexchange.com/rooms/22462/stack-overflow--)
- - **Science Fiction & Fantasy:** [The Restaurant at the End of the Universe](https://chat.stackexchange.com/rooms/58631/the-restaurant-at-the-end-of-the-universe)
+ - **Science Fiction & Fantasy:** [The Restaurant at the End of the Universe](https://chat.stackexchange.com/rooms/58631/the-restaurant-at-the-end-of-the-universe) ***
  - **Science Fiction & Fantasy:** [SFF community cleanup room](https://chat.stackexchange.com/rooms/59281/sff-community-cleanup-room)
  - **Stack Apps:** [Stack Apps](https://chat.stackexchange.com/rooms/27/stack-apps)
- - **Travel:** [Smoke Detector Reports](https://chat.stackexchange.com/rooms/109841/smoke-detector-reports)
+ - **Travel:** [Smoke Detector Reports](https://chat.stackexchange.com/rooms/109841/smoke-detector-reports) ** ****
+ - **The Workplace:** [No Smoking in the Office](https://chat.stackexchange.com/rooms/106445/no-smoking-in-the-office) **
  - **Unix & Linux:** [U&L HNQ & SmokeDetector room](https://chat.stackexchange.com/rooms/96491/ul-hnq-smokedetector-room)
- - **All international sites**: [The Terminal](https://chat.stackexchange.com/rooms/84778/the-terminal)*
-<!-- - **:** [](http://chat.stackexchange.com/rooms/)-->
+ - **All international sites**: [The Terminal](https://chat.stackexchange.com/rooms/84778/the-terminal) *
+<!-- - **:** [](http://chat.stackexchange.com/rooms/) -->
 
 ### Universal, cross site reports are sent to:
 
- - [Charcoal HQ](http://chat.stackexchange.com/rooms/11540/charcoal-hq)
- - [Tavern on the Meta](http://chat.meta.stackexchange.com/rooms/89/tavern-on-the-meta)* (excluding Stack Overflow reports)
- - [The Fire Department](https://chat.meta.stackexchange.com/rooms/1181/the-fire-department)
+ - [Charcoal HQ](http://chat.stackexchange.com/rooms/11540/charcoal-hq) ** ****
+ - [Tavern on the Meta](http://chat.meta.stackexchange.com/rooms/89/tavern-on-the-meta) * *** (excluding Stack Overflow reports)
+ - [The Fire Department](https://chat.meta.stackexchange.com/rooms/1181/the-fire-department) **
 
-\* Rooms with an asterisk above have a 5-minute delay before posting reports, and if the post is deleted or has false-positive feedback within the waiting period, it is not posted. Reports caught solely with "experimental" detection reasons (e.g. watched keywords) are not posted.
+\* This room has a 5-minute delay before posting reports, and if the post is deleted or has false-positive feedback within the waiting period, it is not posted.
+
+\*\* Posts caught *solely* with experimental reasons (e.g. watched keywords) are posted in this room.
+
+\*\*\* If a report is marked as a false positive from feedback within this room (i.e. an `fp`) message within the 2-minute period to edit/delete messages, the message will be deleted.
+
+\*\*\*\* Posts with offensive titles will not have their titles masked (i.e. replaced with "potentially offensive title - see MS for details"), and the actual titles will be posted in this room.
 
 ### Commands are accepted from:
 
@@ -48,6 +56,7 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
  - [SOBotics](https://chat.stackoverflow.com/rooms/111347/sobotics)
  - [The Fire Department](https://chat.meta.stackexchange.com/rooms/1181/the-fire-department)
  - [Charcoal Test](https://chat.stackexchange.com/rooms/65945/charcoal-test)
+ - [No Smoking in the Office](https://chat.stackexchange.com/rooms/106445/no-smoking-in-the-office)
 
 #### Moderators only:
 
