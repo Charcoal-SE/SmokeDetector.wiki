@@ -41,7 +41,7 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports 
 
 \*\* Posts caught *solely* with experimental reasons (e.g. watched keywords) are posted in this room.
 
-\*\*\* If a report is marked as a false positive from feedback within this room (i.e. an `fp`) message within the 2-minute period to edit/delete messages, the message will be deleted.
+\*\*\* If a report is marked as a false positive from feedback within this room (i.e. an `fp` message) within the 2-minute period to edit/delete messages, the message will be deleted.
 
 \*\*\*\* Posts with offensive titles will not have their titles masked (i.e. replaced with "potentially offensive title - see MS for details"), and the actual titles will be posted in this room.
 
