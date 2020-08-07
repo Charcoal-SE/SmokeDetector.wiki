@@ -36,7 +36,7 @@ We have established the following rules for watching and blacklisting.
 * **Watched keywords:** anything is game, but be prepared to have it removed if circumstances require it.
   * We will be removing patterns periodically; you can reduce the risk of having useful patterns removed by proactively removing patterns you no longer are interested in, or which produce very uncertain value.
   * Autoflagging weight for this reason is technically forced to stay at 1.
-  * Smoke Detector will regard these rules as "experimental"; it will not alert in other rooms than Charcoal HQ if there are hits solely from this set of rules.
+  * SmokeDetector will regard these rules as "experimental"; it will not alert in rooms other than Charcoal HQ and rooms that have specifically opted to receive reports for "experimental" reasons, if there are hits solely from this set of rules.
 
 ### Preexisting Campaign
 
@@ -58,7 +58,8 @@ There are two methods to add a website to a watch list or blacklist:
   - `!!/blacklist-website <regex>` to blacklist a web site
   - `!!/blacklist-keyword <regex>` to blacklist a keyword expression
   - `!!/blacklist-number <number>` to blacklist a phone number (not things like URL path fragments, which can't be obfuscated; use !!/blacklist-keyword for those)
-  - `!!/watch <regex>` to add something to the watch list
+  - `!!/blacklist-username <regex>` to blacklist a username (display name)
+  - `!!/watch <regex>` to add something to the watch list (keywords, web sites, and usernames)
   - `!!/watch-number <number>` to add a phone number to the watch list (not things like URL path fragments, which can't be obfuscated; use !!/watch for those)
 
 If you're blacklisting or watching a complex regex to match a whole bunch of different stuff, it's probably better off in the pattern-matching section of `findspam.py`. You'll need to propose a change to the file on GitHub for this; ask for help if you're unsure what to do. However, if you thing something might be appropriate for the pattern-matching section of `findspam.py`, it's reasonable to put it on the watchlist first, so we can collect data as to how accurate it is, without giving extra weight to something that might catch a lot of false positive posts.
