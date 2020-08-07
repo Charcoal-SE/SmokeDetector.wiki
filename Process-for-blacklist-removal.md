@@ -1,7 +1,7 @@
 If you're a website owner and have noticed that your site/product is on our blacklist, then this is the appropriate process to follow to have it removed.
 
 Some general notes:
-* This process is for removal requests from website owners only. If you're an Stack Exchange user not affiliated with the website and think that a blacklist item should be removed, then please talk to a blacklist manager.
+* This process is for removal requests from website owners only. If you're a Stack Exchange user not affiliated with the website and think that a blacklist item should be removed, then please talk to a blacklist manager.
 * Even if we do remove your website from our blacklists, past GitHub commits/PRs will still indicate that it had been on the list at some point. Unfortunately, there is nothing we can do to take down these pages.
 * Please don't be hostile when requesting the removal of your site. It will only increase the likelihood that we deny your request.
 * This process can only happen once. If the website appears in a confirmed spam post while the process is taking place, we will revert the term to its original state. If the website is removed, then later re-added to our blacklist, you cannot request that it be removed again.
