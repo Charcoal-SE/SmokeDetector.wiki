@@ -39,9 +39,9 @@ If you get to a post before it's deleted, an easy way to spot plagiarism is to c
 However, while plagiarism should be marked as `k`, the `!!/report` command shouldn't be used to report plagiarism — catching plagiarism is a bonus if we do, but we're not aiming to catch it.
 
 ## Repairable offensive posts
-Some people think that *f\*cking* is a synonym for *very*, and so they use it to provide emphasis when writing their post. These posts usually can be salvaged by editing out the inappropriate language and leaving a comment. Therefore the appropriate feedback is `f` as we [don't want a system-level block preventing these kind of posts](https://github.com/Charcoal-SE/SmokeDetector/issues/995#issuecomment-319727732).
+Some people think that *f\*cking* is a synonym for *very*, so they use it to provide emphasis when writing their post. These posts usually can be salvaged by editing out the inappropriate language and leaving a comment. Therefore the appropriate feedback is `f` as we [don't want a system-level block preventing these kind of posts](https://github.com/Charcoal-SE/SmokeDetector/issues/995#issuecomment-319727732). "Salvaged" here means there would be something of value to the site after the offensive words were removed. If there's no content to salvage, then `tp-` is appropriate, or `tpu-`, if you feel the post indicates the user may repeat similar content, as we would want to block them at the system level.
 
-However, if a post is edited by the author in a way which is mostly offensive, then the appropriate feedback is `tp-` as we would've wanted that edit to be blocked by the system.
+While this guideline makes many posts which contain some minor offensive language `fp`, if a post is edited by the author in a way which is mostly offensive, then the appropriate feedback is `tp-`, as we would've wanted that edit to be blocked by the system.
 
 ## NAA feedback
 NAA feedback has sometimes been a little confusing. Using `n` as your feedback should, in general, be done if:
