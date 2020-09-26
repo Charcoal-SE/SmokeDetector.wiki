@@ -8,7 +8,7 @@ It uses [ChatExchange](https://github.com/Manishearth/ChatExchange) and takes qu
 
 ### User information
 
- - You can find a list of **SmokeDetector's commands** on [the commands page](Commands).
+ - You can find a list of **SmokeDetector's commands** on [the commands page](https://github.com/Charcoal-SE/SmokeDetector/wiki/Commands#wiki-wrapper).
 
  - Find a list of **chatrooms that SmokeDetector interacts with** on [the chat rooms page](Chat-Rooms).
 
