@@ -11,9 +11,9 @@ sudo pip3 install -r requirements.txt --upgrade
 pip3 install --user -r user_requirements.txt --upgrade
 ```
 
-Next, copy `config.sample` to a new file called `config`, and edit the values required. If you are going to be running this SmokeDetector instance as a normal SD instance with metasmoke, see [the "config" file with MS](#user-content-the-config-file) below.
+Next, copy `config.sample` to a new file called `config`, and edit the values required. If you are going to be running this SmokeDetector instance as a normal SD instance with metasmoke, see [the "config" file with MS](#the-config-file-with-ms) below.
 
-You should now be able to [run SmokeDetector](#user-content-running-smokedetector).
+You should now be able to [run SmokeDetector](#running-smokedetector).
 
 ### Running SmokeDetector with metasmoke
 You will need a [keybase](https://keybase.io/) account. You will also need to have the "smoke detector runner" role on metasmoke (MS). Contact an MS admin to request the role. When given the role, you should separately be added to the "charcoal" channel on keybase.
@@ -27,8 +27,11 @@ In the files section for the keybase "charcoal" channel, there is a "config" fil
   * Once you complete the dialog, your SD instance will be listed and you can copy the "Key" to `metasmoke_key`.
 * Save the "config" file, as those are the only changes you need.
 
+#### When testing: use a "rooms_custom.yml" file
+If a file "rooms_custom.yml" exists in the SD directory, then it will be used *instead of* the "rooms.yml" file. If you are not running a full SD instance, which is reporting into Charcoal HQ and all other rooms, you will need to create a "rooms_custom.yml" which describes the rooms in which you want SD to be reporting and accepting commands. For more information about the format used in "rooms.yml" and "rooms_custom.yml", please see: [Rooms configuration](https://charcoal-se.org/smokey/Rooms-configuration).
+
 #### Run SmokeDetector
-At this point, you should be able to [run SmokeDetector using the instructions below](#user-content-running-smokedetector).
+At this point, you should be able to [run SmokeDetector using the instructions below](#running-smokedetector).
 
 ### Setting up an AWS EC2 linux instance for SmokeDetector
 Using a AWS EC2 instance can be a quick way to get an SD instance up and running. Based on reports from @iBug in chat, a t2.micro instance, what's available from the AWS Free Tier for 12 months, doesn't have enough CPU credits for the instance to be the active SD instance full-time. It's expected that a t3.micro, which actually costs less than a t2.micro, once past the free period, should be sufficient for a full-time active SD instance. However, a t2.micro instance does appear to be enough for SD to run as a standby instance to fill in on an irregular basis.
@@ -67,7 +70,7 @@ To set-up a t2.micro instance for SD you can do the following:
       pip3 install --user -r user_requirements.txt --upgrade
 
 * Create the "config" file
-  * See [The "config" file with MS](#user-content-the-config-file) above if you are going to use this SD instance with metasmoke.
+  * See [The "config" file with MS](#the-config-file-with-ms) above if you are going to use this SD instance with metasmoke.
   * If you are not going to run this SD instance with metasmoke, then copy `config.sample` to a new file called `config`, and edit the values required.
 
 ## Running SmokeDetector
@@ -83,6 +86,6 @@ when running from `nocrash.py`, `ws.py` will automatically be restarted.
 
 The `standby` option starts the SD instance in [standby mode](https://github.com/Charcoal-SE/SmokeDetector/wiki/SmokeDetector-Statuses#standby-mode).
 
-The `no_se_activity_scan` option causes the SD instance not to watch the SE WebSocket for new posts, even when the instance is active. This gives you an SD instance which will listen for commands in chat, but won't be scanning for new posts, other than ones you `!!/scan` or `!!/report`.
+The `no_se_activity_scan` option causes the SD instance not to watch the SE WebSocket for new posts, even when the instance is active. This gives you an SD instance which will listen for commands in chat, but won't be scanning for new posts, other than ones you `!!/scan` or `!!/report`. If you are not testing something which is directly involved with scanning posts from the SE WebSocket (i.e. you don't need to scan a large number of posts, or test/use the SE WebSocket and per-site post fetching queues), then using `no_se_activity_scan` will probably be quite beneficial to you, as it will allow you to focus on what you are testing without seeing large amounts of output from scanning posts.
 
 <sub>Portions of this page were taken from [README.md](https://github.com/Charcoal-SE/SmokeDetector/blob/master/README.md).</sub>
