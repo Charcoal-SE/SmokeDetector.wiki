@@ -11,9 +11,9 @@ The idea of the build process is to enable those with SmokeDetector privileges t
 
 ## Flow
 ### CI
-CI — Continuous Integration — runs Smokey's test suite against every commit. This is the major phase in every build, as no changes can be remotely pulled until CI has passed the commit.
+CI — Continuous Integration — runs Smokey's test suite against every commit. This is the major phase in every build, as non-SmokeDetector generated changes will not be pulled by running SmokeDetector instances until CI has passed on the commit.
 
-We use two CI services, Travis and Circle. Semaphore also watches the repo, but Smokey doesn't use Semaphore to check commit validity. When someone makes a commit, GitHub fires a webhook event to all registered CI services to alert them to start testing on the new commit. Each CI service runs its test process, and reports back to GitHub by creating a commit status.
+We use two CI services, CircleCI and GitHub Actions. Semaphore also watches the repo, but Smokey doesn't use Semaphore to check commit validity. When someone makes a commit, GitHub fires a webhook event to all registered CI services to alert them to start testing on the new commit. Each CI service runs its test process, and reports back to GitHub by creating a commit status.
 
 ### metasmoke
 GitHub `POST`s the commit status to metasmoke ([handler code](https://github.com/Charcoal-SE/metasmoke/blob/master/app/controllers/github_controller.rb#L12)). The status gets saved into metasmoke's database, and forwarded to Smokey via the MS-Smokey websocket.
@@ -29,7 +29,7 @@ Pull requests have a slightly different flow. CI still tests the commits and rep
 ### PullApprove & Blacklist PRs
 This is where PullApprove comes in. Pull requests on the Smokey repo are set up to require status checks to pass before allowing them to be merged. We also want to have a review on the code - a second pair of eyes. However, using GitHub's native reviews for this isn't possible, as those are restricted to only people with code access (i.e. git privileges). So instead, we have PullApprove.
 
-PullApprove uses a [config file](https://github.com/Charcoal-SE/SmokeDetector/blob/master/.pullapprove.yml), which includes a list of people, to determine who has privileges to review a pull request. If the reviewers approve the pull request, PA sets its PR status to successful; if they don't, PA sets the PR status to failed. Because this works through a status, the existing requirement for status checks to pass is enough to enforce a PA review before merging. This still requires someone with git privileges to manually merge the PR; however, they don't have to review it before doing so.
+PullApprove (PA) uses a [config file](https://github.com/Charcoal-SE/SmokeDetector/blob/master/.pullapprove.yml), which includes a list of people, to determine who has privileges to review a pull request. If the reviewers approve the pull request, PA sets its PR status to successful; if they don't, PA sets the PR status to failed. Because this works through a status, the existing requirement for status checks to pass is enough to enforce a PA review before merging. This still requires someone with git privileges to manually merge the PR; however, they don't have to review it before doing so.
 
 Additionally, GitHub forwards these PR statuses to metasmoke. For the most part, metasmoke ignores them. However, if a pull request is authored by SmokeDetector, as is the case with blacklist commands from non-code privileged users, then metasmoke checks the status. If it's a successful status from PullApprove, then metasmoke automatically merges the pull request.
 
