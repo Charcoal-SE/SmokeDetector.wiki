@@ -30,7 +30,7 @@ These commands can be executed by everyone.
 - `!!/isblu`, `!!/iswlu` — Checks if a user is blacklisted/whitelisted. Two formats are accepted: `<profile_URL>` or `<user_ID> <site_name>`
 - `!!/whoami` — Replies with the bot's user id for that site
 - `!!/whois admin` — Replies with a list of admins (and who's currently in the room).
-- `!!/whois blacklister` — Replies with a list of blacklisters (and who's currently in the room). Aliases for `blacklister` include: `blacklist_manger`, `blacklisters`, `code_admin`, and `codeadmins`.
+- `!!/whois blacklister` — Replies with a list of blacklisters (and who's currently in the room). Aliases for `blacklister` include: `blacklist_manager`, `blacklisters`, `code_admin`, and `codeadmins`.
 - `!!/amiprivileged` — Lets you know if you are in the list of privileged users
 - `!!/amiblacklistprivileged` — Lets you know whether or not you have blacklist manager privileges (i.e. you can blacklist without approval)
 - `!!/notify <chatroom_ID_number> <site_domain>` — Tells SmokeDetector to ping you, in the given chatroom, when SD reports a post into that room where the SE post is on the specified `site_domain`.  
