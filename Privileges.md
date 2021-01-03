@@ -62,6 +62,7 @@ This allows you to:
 * Overwrite and invalidate your own feedback
 * Use the [autoflagging conditions sandbox](https://metasmoke.erwaysoftware.com/flagging/conditions/sandbox)
 * Add comments to posts from metasmoke
+* Access to signing up to the "[Charcoal Team](https://stackoverflow.com/c/charcoal/)" on [Stack Overflow for Teams](https://stackoverflow.com/teams). The "Charcoal Team" is a private question & answer area for Charcoal. With the Reviewer role on metasmoke, actually any role in addition to Flagger, to join the Team, you can follow the directions on [this page](https://metasmoke.erwaysoftware.com/channels/email), which starts with copying the email address supplied on that page and pasting it into [this page](https://stackoverflow.com/c/charcoal/join), then clicking on the "Okay, done it" button on the above metasmoke page, and following the rest of the prompts.
 
 ### Blacklist manager a.k.a. code admin or blacklister (MS)
 
