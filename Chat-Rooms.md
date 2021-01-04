@@ -44,7 +44,7 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports,
 
 \*\*\*\* Posts with offensive titles will not have their titles masked (i.e. replaced with "potentially offensive title - see MS for details"), and the actual titles will be posted in this room.
 
-\*\*\*\*\* Feedback from metasmoke is posted in this room
+\*\*\*\*\* Messages from metasmoke are posted in this room.
 
 ### Commands are accepted from:
 
