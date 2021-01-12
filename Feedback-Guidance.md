@@ -1,5 +1,9 @@
 Some aspects of feedback to SmokeDetector have historically caused confusion. This page is intended to address some of those confusions.
 
+For guidance on when or why to watch or blacklist something, see
+[Guidance for Blacklisting and Watching](Guidance-for-Blacklisting-and-Watching).
+
+
 ## Generic Guidance
 In very general terms, the litmus test for whether you should use [`k`](Commands#silent-mode-and-aliases) or [`f`](Commands#silent-mode-and-aliases) is this:
 
