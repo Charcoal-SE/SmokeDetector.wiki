@@ -27,7 +27,7 @@ The list of watched expressions is maintained in the [SmokeDetector GitHub repos
 We have established the following rules for watching and blacklisting.
 
 * **Blacklisted websites:** reserved for sites which we are highly confident that are used only in spam. You may add a site to this list if *one of* the following is true.
-  * The site has at least five hits in metasmoke, with no false positives, and at least one of them is below the default autoflagging threshold (currently, 280) and no older than six months.
+  * The site has at least five true positive hits in metasmoke, with no false positive hits; and at least one of those true positive hits is both below the default autoflagging threshold weight (currently, 280) and is not older than six months.
   * The site has at least three hits in metasmoke, with no false positives, *and* it is part of a preexisting campaign. (See below.)
   * There are more than twenty hits in the last six months, and no false positives.
   * There are recent hits, and more than 30 hits overall, and no false positives.
