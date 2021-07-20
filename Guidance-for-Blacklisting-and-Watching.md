@@ -1,6 +1,8 @@
 Blacklisting or watching a keyword or a web site address cause the spam detection bot SmokeDetector to trigger an alert whenever that keyword or web site address appears in a post.  In other words, it basically says that any post containing this expression is spam, or at least suspicious.
 
-## The Website Blacklist
+## Blacklist and watchlist types
+### Blacklists
+#### Website Blacklist
 
 The website blacklist consists of a list of websites associated with known spam that automatically raise suspicion when posted anywhere on Stack Exchange.
 
@@ -8,7 +10,7 @@ Blacklisting a website makes SmokeDetector report every post that is posted or m
 
 The website blacklist is maintained in the [SmokeDetector GitHub repository](https://github.com/Charcoal-SE/SmokeDetector), specifically in the file [blacklisted_websites.txt](https://github.com/Charcoal-SE/SmokeDetector/blob/master/blacklisted_websites.txt).
 
-## The Keyword Blacklist
+#### Keyword Blacklist
 
 The keyword blacklist consists of a list of regular expressions which are frequently seen in spam, and only very rarely outside of spam posts.
 
@@ -16,44 +18,80 @@ Blacklisting a "keyword" (which can actually be a regular expression matching a 
 
 The keyword blacklist is maintained in the [SmokeDetector GitHub repository](https://github.com/Charcoal-SE/SmokeDetector), specifically in the file [bad_keywords.txt](https://github.com/Charcoal-SE/SmokeDetector/blob/master/bad_keywords.txt).
 
-## Watch Expressions
+#### Numbers Blacklist
+Similar to blacklisted keywords, but for numbers which the spammer intends to be interpreted by a human as a number (i.e. not for numbers used in URLs, where it is primarily interpreted by a machine). This list is primarily intended for phone numbers, but is not exclusive to only phone numbers. These are *not* regular expressions. They are just text. Entries are tested both verbatim and with a moderate amount of obfuscation intended to obfuscate numbers removed from the posts.
+
+#### Blacklisted Users
+Each SmokeDetector instance maintains a very dynamic list of users which are "blacklisted". Users are added to the user blacklist when a post they created receives <code>tp<strong>u</strong></code> feedback. Users are removed from the user blacklist when a post they created is given `fp` feedback (not to be confused with `fpu` feedback which adds a user to the username whitelist). Users can also be manually added to the user blacklist with `!!/adblu`, or removed with `!!/rmblu`.
+
+A user being on the user blacklist causes any post they authored to be reported when it's scanned, but they will be immediately removed from the user blacklist if one of those reports gets `fp` feedback. A user should be added to the user blacklist when it is substantially likely that posts by them which are scanned in the future will be true positive. In general, users should not be added to the user blacklist for vandalism.
+
+### Watchlists
+#### Watched Expressions
 
 "Watching" an expression causes SmokeDetector to report it just like a blacklist expression, but the rule weight is kept at one, in order to prevent matches from triggering autoflagging. The watchlist is considered an "experimental" detection reason. Posts which are detected for only "experimental" reasons are reported into only a limited set of chat rooms, because each room has to opt-in to receiving reports with only experimental detections. All reports are always sent to Charcoal HQ. That means you can use `!!/watch` to try out different patterns experimentally, just to get an idea of what sorts of posts match a particular expression.
 
 The list of watched expressions is maintained in the [SmokeDetector GitHub repository](https://github.com/Charcoal-SE/SmokeDetector), specifically in the file [watched_keywords.txt](https://github.com/Charcoal-SE/SmokeDetector/blob/master/watched_keywords.txt).  The format is slightly different from the other similar files; each entry is a tab-delimited record which includes a date stamp (expressed as Unix epoch, i.e. seconds since midnight Jan 1 1970 UTC), the user name of the person who added the expression, and the regular expression to watch for.
 
+#### Watched Numbers
+Similar to watched expressions, but for numbers which the spammer intends to be interpreted by a human as a number (i.e. not for numbers used in URLs, where it is primarily interpreted by a machine). This list is primarily intended for phone numbers, but is not exclusive to only phone numbers. These are *not* regular expressions. They are just text. Entries are tested both verbatim and with a moderate amount of obfuscation intended to obfuscate numbers removed from the posts.
+
 ## Rules for Blacklisting and Watching
 
 We have established the following rules for watching and blacklisting.
 
-* **Blacklisted websites:** reserved for sites which we are highly confident that are used only in spam. You may add a site to this list if *one of* the following is true.
-  * The site has at least five true positive hits in metasmoke, with no false positive hits; and at least one of those true positive hits is both below the default autoflagging threshold weight (currently, 280) and is not older than six months.
-  * The site has at least three hits in metasmoke, with no false positives, *and* it is part of a preexisting campaign. (See below.)
+### General true positive and false positive requirements
+A primary goal of the blacklists is to have a very high percentage of true positive (TP) detections. While it's impossible to *know* what will happen in the future, the following general criteria for existing TP and false positive (FP) detections are used to make it much more likely that entries which are added to the blacklists will be seen only in TP posts in the future.
+* At least *one of* the following for the entry is true:
+  * There are at least five true positive hits in metasmoke, with no false positive hits; and at least one of those true positive hits is both below the default autoflagging threshold weight (currently, 280) and is not older than six months.
+  * There are at least three hits in metasmoke, with no false positives, *and* it is part of a [preexisting campaign](#preexisting-campaign). (See below.)
   * There are more than twenty hits in the last six months, and no false positives.
   * There are recent hits, and more than 30 hits overall, and no false positives.
-* **Blacklisted keywords:** reserved for phrases which we are highly confident that are used only in spam.  You may add a phrase to this list if the following is true.
-  * The phrase has been used repeatedly in recent spam, has no false positives in metasmoke, and searching on Stack Exchange indicates that it is not a common phrase on any site in the network. When searching on Stack Exchange, you need to search [in text](https://stackexchange.com/search), [in URLs](https://stackexchange.com/search?q=url%3A), and [in code](https://stackexchange.com/search?q=code%3A). It must also meet similar true positive and false positive requirements as are in place for blacklisted websites.
-* **Watched keywords:** anything is game, but be prepared to have it removed if circumstances require it.
+
+The general target for %TP is in 95%+ range (with some detection reasons below this). Existing blacklist entries which have a %TP rate notably below the overall %TP for the detection reason in which they are included should be either A) adjusted to improve their %TP (i.e. reject more FP posts), or B) moved to the watchlist.
+
+### Requirements for specific blacklists
+#### Blacklisted websites:
+* Reserved for sites which we are highly confident are used only in spam. You may add a site to this list if the following is true:
+  * The entry for the site must meet the general true positive and false positive requirements ([above](#general-true-positive-and-false-positive-requirements)).
+
+#### Blacklisted keywords:  
+* Reserved for phrases which we are highly confident are used only in spam.  You may add a phrase to this list if all the following are true:
+  * The phrase has been used repeatedly in recent spam, has no false positives in metasmoke, and searching on Stack Exchange indicates that it is not a common phrase on any site in the network. When searching on Stack Exchange, you need to search [in text](https://stackexchange.com/search), [in URLs](https://stackexchange.com/search?q=url%3A), and [in code](https://stackexchange.com/search?q=code%3A).
+  * The entry must meet the general true positive and false positive requirements ([above](#general-true-positive-and-false-positive-requirements)).
+
+#### Blacklisted numbers:
+* Reserved for numbers which we are highly confident are used only in spam. You may add a number to this list if the following is true:
+  * The entry for the number must meet the general true positive and false positive requirements ([above](#general-true-positive-and-false-positive-requirements)).
+
+#### Blacklisted usernames:
+* Reserved for usernames which we are *highly* confident that are used only in spam.  You may add a username to this list if all the following are true:
+  * The username has been used repeatedly in recent spam which use multiple accounts, or the same account on multiple SE sites, has no false positives in metasmoke, and [searching on Stack Exchange](https://data.stackexchange.com/stackoverflow/query/1242966/users-with-a-certain-name-across-the-network) indicates there are not a notable number of users which use that name *and* it's not likely to be used by new users (e.g. it's not likely to be someone's real name).
+  * The entry for the username must *at least* meet the general true positive and false positive requirements ([above](#general-true-positive-and-false-positive-requirements)). In general, username blacklist entries should substantially exceed these requirements.
+  Blacklisting (or even watching) a username should be substantially more rare than adding entries for other types of content. It is quite harmful to innocent users if their posts are routinely detected just because of the username which they have chosen. When an entries targeting usernames gets a false positive, it should be reviewed to see if it can be adjusted to not detect the FP. If it can't be adjusted, then the report should get `fpu` feedback in order to whitelist the user from username detections. However, `fpu` feedback does not fully exempt users from such detections. It only prevents reporting if the only thing the post was detected for were detections in the username.
+
+#### Watched keywords:
+* Anything is game, but be prepared to have it removed if circumstances require it.
   * We will be removing patterns periodically; you can reduce the risk of having useful patterns removed by proactively removing patterns you no longer are interested in, or which produce very uncertain value.
   * Autoflagging weight for this reason is technically forced to stay at 1.
-  * SmokeDetector will regard these rules as "experimental"; it will not alert in rooms other than Charcoal HQ and rooms that have specifically opted to receive reports for "experimental" reasons, if there are hits solely from this set of rules.
+  * SmokeDetector will regard these rules as "experimental". Reports which are only detected for "experimental" reasons will only be posted in rooms that have specifically opted-in to receive reports for "experimental" reasons. Charcoal HQ does receive "experimental" reports.
 
 ### Preexisting Campaign
 
-The criteria for blacklisting a web site is relaxed when the site is promoted in spam posts which we identify as being part of a "preexisting campaign". This means the spam posts containing the web site can be directly tied to other recent spam posts which contain campaign-specific blacklisted web sites which already fulfill the stricter blacklisting criteria (i.e. not just generic blacklisted terms like "keto").  In practice, this helps us trigger blacklisting early for sites which are clearly part of a series of spam from the same, or closely associated, spammers, where we can be reasonably sure that the only purpose of the site is to have a different URL than the other sites used in the preexisting campaign. (This is called "snowshoe spamming" -- the tactic is to spread your footprint across many sites so as to evade trivial duplicate detection.)
+The criteria for blacklisting an entry is relaxed (see [above](#general-true-positive-and-false-positive-requirements)) when the entry is promoted in spam posts which we identify as being part of a "preexisting campaign". This means the spam posts containing the proposed new blacklist entry can be directly tied to other recent spam posts which contain *campaign-specific* blacklisted entries which already fulfill the stricter blacklisting criteria for at least one entry which is specific to that campaign (i.e. not just generic blacklisted terms like "keto"). In practice, this helps us trigger blacklisting early for sites or products which are clearly part of a series of spam from the same, or closely associated, spammers, where we can be reasonably sure that the only purpose of the entry is to have a different URL, or slightly different wording, than the other sites used in the preexisting campaign. Note that what is considered a "preexisting campaign" should be narrowly construed, and does not mean everything in an overall type of spam or spam which is for an overall type of product. (This is called "snowshoe spamming" -- the tactic is to spread your footprint across many sites or slightly different keywords, so as to evade trivial duplicate detection.)
 
 Some common criteria for establishing a campaign include:
 
 * The same product name has been promoted recently by a known spammer.
   * Obviously, generic promotions for common products are not sufficient.
-    But e.g. a product which was unknown until recently and is now visible in posts from several accounts qualify.
+    But, for example a product which was unknown until recently and is now visible in posts from several accounts qualify.
 * The same IP address is connected exclusively to spam domains.
   * Note that some IP addresses (e.g. Shopify, AWS) are shared between a large number of domains;
     it is not sufficient that a few of those are also spam domains.
-    But a common spam hosting pattern is that a single IP address is only seen in spam posts with several different domain names.
+    But, a common spam hosting pattern is that a single IP address is only seen in spam posts with several different domain names.
 * The same spam post (or user account on Stack Exchange, or etc) also links to an already blacklisted domain name.
 
-The intent is to enable us to fast-track blacklisting when there is clear evidence that the new domain name (or product name, etc) is a sock puppet of an already known spammer, i.e. we can reasonably establish that it was basically created to evade any blacklisting or other negative reputation associated with another account.
+The intent is to enable us to fast-track blacklisting when there is clear evidence that the new domain name (or product name, etc.) is a sockpuppet of an already known spammer, i.e. we can reasonably establish that it was basically created to evade any blacklisting or other negative reputation associated with another account.
 
 ## How to Blacklist or Watch Something
 
