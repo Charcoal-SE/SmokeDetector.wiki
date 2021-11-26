@@ -133,7 +133,7 @@ The `-number` blacklist and watchlist are lists of numbers that are tested again
 - `!!/unblacklist <regex>` or `!!/unblacklist <number text>` - Similar to `unwatch`, removes a previously-added regular expression from the blacklists and/or a number from the number blacklist. Only blacklisters can use this command. It will only accept an exact match to a regular expression in the blacklists and/or an exact match to a number in the number blacklist.
 - `!!/approve <PR number>` - Only blacklisters can use this command. It allows you to approve without leaving the chat a pull request which was automatically created for watches/blacklists by non-blacklisters users. It has an alias, `!!/accept`.
 - `!!/reject <PR number> <"reason">` - Reject/close a pull request which was automatically created by a `!!/watch*` or `!!/blacklist-*` command run by a non-blacklister user. The `reason` is to help the user who performed the command which created the PR learn from why the watch or blacklist addition was rejected. *If the `reason` is shorter than 20 characters, you will need to `-force` the rejection.* Only blacklisters can use this command. It has an alias, `!!/close`.
-- `!!/bisect <text>` - Test the text against all of the blacklist and watchlist entries and report which entries match.
+- `!!/bisect <text>` - Test the text against all of the blacklist and watchlist regular expression based entries and report which entries match. Notably, `!!/bisect` does *not* test against the number watchlist and number blacklist.
 
   Additionally, you can clone this project locally and use the command `./util.py bisect "<string>"` for local testing.
 
