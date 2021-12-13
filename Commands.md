@@ -44,6 +44,8 @@ These commands can be executed by everyone.
 - `!!/willbenotified <chatroom_ID_number> <site_domain>` — Reports whether you will be pinged, in the given room, about spam on the given site.
 - `!!/allnotificationsites <chatroom_ID_number>` — Shows all sites that you will be pinged for in the given room.
 - `!!/scan <post URL 1> [<post URL 2> [...<post URL 5>]] ["custom scan reason"]` — Directs SmokeDetector to scan a post. This is useful when you're not sure if a post is spam and don't want to report it. Smokey will go through all the usual processes of scanning a post and report it if it's spam, and will tell you that it's not spam otherwise. If you're sure it's spam but it isn't being caught, use `!!/report` instead. A custom scan reason may be supplied. If you include a custom reason, it's required to be enclosed in double quotation marks (e.g. `"custom scan reason"`).
+- `!!/deobfuscate_number <pattern>` — Show the result of deobfuscating the number pattern.
+- `!!/normalize_number <pattern>` — Show the number normalizations for a number pattern.
 
 ## Commands as reply for everyone
 
@@ -135,9 +137,10 @@ The `-number` blacklist and watchlist are lists of numbers that are tested again
 - `!!/unblacklist <regex>` or `!!/unblacklist <number text>` - Similar to `unwatch`, removes a previously-added regular expression from the blacklists and/or a number from the number blacklist. Only blacklisters can use this command. It will only accept an exact match to a regular expression in the blacklists and/or an exact match to a number in the number blacklist.
 - `!!/approve <PR number>` - Only blacklisters can use this command. It allows you to approve without leaving the chat a pull request which was automatically created for watches/blacklists by non-blacklisters users. It has an alias, `!!/accept`.
 - `!!/reject <PR number> <"reason">` - Reject/close a pull request which was automatically created by a `!!/watch*` or `!!/blacklist-*` command run by a non-blacklister user. The `reason` is to help the user who performed the command which created the PR learn from why the watch or blacklist addition was rejected. *If the `reason` is shorter than 20 characters, you will need to `-force` the rejection.* Only blacklisters can use this command. It has an alias, `!!/close`.
-- `!!/bisect <text>` - Test the text against all of the blacklist and watchlist regular expression based entries and report which entries match. Notably, `!!/bisect` does *not* test against the number watchlist and number blacklist.
+- `!!/bisect <text>` - Test the text against all of the entries on the blacklists and watchlists which are stored in the *.txt files and are manipulable using `!!/watch*`, `!!/unwatch`, `!!/blacklist*`, and `!!/unblacklist` commands. Notably, this does not include anything defined directly in findspam.py.
+- `!!/bisect-number <text>` - Test the text against the number blacklist and watchlist entries. It does not test against the regular expressions. This is substantially less SmokeDetector CPU intensive than `!!/bisect`, so should be used if you're focusing exclusively on numbers.
 
-  Additionally, you can clone this project locally and use the command `./util.py bisect "<string>"` for local testing.
+Additionally, you can clone this project locally and use the command `./util.py bisect "<string>"` for local testing.
 
 ## Privileged commands as reply
 
