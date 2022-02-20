@@ -55,6 +55,6 @@ NAA feedback has sometimes been a little confusing. Using `n` as your feedback s
 
 ### Bad questions
 
-The NAA feedback is disabled on questions, as questions are, in fact, not answers. But what if the question is VLQ, off-topic, too broad, or otherwise considered 'bad' by SE's quality standards? Often, it's not entirely clear whether the `tp-` or `fp-` feedbacks are appropriate. 
+The NAA feedback is disabled on questions, as questions are, in fact, not answers. But what if the question is VLQ, off-topic, too broad, or otherwise considered 'bad' by SE's quality standards? Unless the post is actually spam or rude/abusive, then the appropriate feedback is `fp-`. Charcoal is not intended to be the arbiter of what's on-topic for any particular site. It is possible for such posts to go over the line to the point that they can/should be marked as TP, but that should be based on a spam/R/A spectrum, rather than topicality.
 
-In these cases, it's recommended that you pick the feedback type that feels most appropriate (if you're still unsure, err on the side of caution and choose `f`). Then, leave a comment on the post indicating what is wrong with it, and why you chose that feedback.
+If you're still unsure, err on the side of caution and choose `f`. Then, leave a comment on the MS report or in chat indicating what is wrong with it, and why you chose that feedback.
