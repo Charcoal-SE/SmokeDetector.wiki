@@ -54,13 +54,14 @@ NAA feedback has sometimes been a little confusing. Using `n` as your feedback s
 - you would flag the post as Not An Answer on the site itself
 
 ## Bad questions
-
 The NAA feedback is disabled on questions, as questions are, in fact, not answers. But, what if the question is VLQ, off-topic, too broad, or otherwise considered 'bad' by SE's quality standards? Unless the post is actually spam or rude/abusive, then the appropriate feedback is `fp-`. Charcoal is not intended to be the arbiter of what's on-topic for any particular site. It is possible for such posts to go over the line to the point that they can/should be marked as TP, but that should be based on a spam/rude/abusive spectrum, rather than topicality.
 
 If you're still unsure, error on the side of caution and choose `f`. Then, leave a comment on the MS report or in chat indicating what is wrong with it, and why you chose that feedback.
 
 ## User expressing suicidal intent
-
 Please avoid raising red flags on such posts, unless the post is far enough into the spam/R/A spectrum such that it's significantly inappropriate for others to be reading/for it to be displayed. Such posts should be handled by raising an "in need of moderator intervention" flag to bring it to moderator's attention. A moderator on the site should raise a Community Manager (CM) escalation, for which there is a specific category. Such escalations receive priority processing by the CMs. The desire for red flags not to be raised is because the effects of the red flags may be yet one more negative thing for the person, who is already in a vulnerable place. However, that shouldn't mean that all someone needs to do to not get red flags for a post that's truly offensive is to say they are considering suicide. So, use your judgement, but please lean fairly strongly towards not raising red flags and allowing moderators/CMs to handle the situation.
 
 Feedback, on the other hand, should be based on a normal evaluation of the post (i.e. if it's spam or R/A, then it's TP).
+
+## Posts which *you* manually report
+It's preferred that you don't both manually report a post and provide TP feedback on the post. If you report something in error, you may provide FP or NAA feedback. While this isn't as critical as it once was, due to changing the required number of feedbacks from 1 to 2, it's still expected that you don't give TP feedback on your own reports, particularly where the only reason for detection (i.e. in the why data) is that it was manually reported.
