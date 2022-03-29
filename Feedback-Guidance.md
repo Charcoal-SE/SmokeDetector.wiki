@@ -25,7 +25,13 @@ It's fine to promote your own product or service on Stack Exchange, *as long as*
 If all of those conditions are true, then self-promotion is not spam and therefore `f` and not `k` (unless it doesn't answer the question, in which case it's `n`). If any of them are false, self-promotion is `k`.
 
 ## Self-vandalism
-Self-vandalism is where a user vandalises their own post by replacing all its useful content with something like "xxxxxxxxxxxxxxxxxxxxxxxx", or "deleted deleted deleted". For self-vandalism, use [`tp-`](Commands#privileged-commands-as-reply) (or one of its aliases, such as `v`, `vand` or `vandalism`). At a system level, we'd want to catch and block people doing this, but it's not worth blacklisting the user because it's usually a one-time incident. Most users, when warned, don't do it again.
+Self-vandalism is where a user vandalises their own post by replacing all its useful content with something like "xxxxxxxxxxxxxxxxxxxxxxxx", or "deleted deleted deleted". At a system level, we want to catch and correct this type of activity. Therefore, for self-vandalism, use [`tp-`](Commands#privileged-commands-as-reply) (or one of its aliases, such as `v`, `vand` or `vandalism`).
+
+When handling reports of self-vandalism, in addition to giving feedback to SD, you should also roll back the vandalizing edit and leave a comment warning the user not to do so again. For example:
+
+> `Do not vandalize your posts. By posting on this site, you've irrevocably granted the Stack Exchange network the right to distribute that content under the [CC BY-SA 4.0 license](//creativecommons.org/licenses/by-sa/4.0/) for as long as it sees fit to do so. For alternatives to deletion, see: [I've thought better of my question; can I delete it?](https://<sitename>.com/help/what-to-do-instead-of-deleting-question)`
+
+We hope that most users, when warned, won't try to vandalize their posts again, making it a one-time incident. Thus, the aliases `v`, `vand`, and `vandalism` do not automatically add the user to the blacklist. However, if, based on your experience and discretion, you think the user is likely to continue vandalizing that post or others, you *may* choose to add them to the blacklist by explicitly giving [`tpu-`](Commands#privileged-commands-as-reply) feedback.
 
 ## Posts containing only garbage
 For posts containing no understandable content (e.g. "dfajiojaifojadiofjadhiga"), these should be given `tp` or `tpu` feedback, because we would want a system-level block of this content.
