@@ -140,7 +140,11 @@ The `-number` blacklist and watchlist are lists of numbers that are tested again
 - `!!/bisect <text>` - Test the text against all of the entries on the blacklists and watchlists which are stored in the *.txt files and are manipulable using `!!/watch*`, `!!/unwatch`, `!!/blacklist*`, and `!!/unblacklist` commands. Notably, this does not include anything defined directly in findspam.py.
 - `!!/bisect-number <text>` - Test the text against the number blacklist and watchlist entries. It does not test against the regular expressions. This is substantially less SmokeDetector CPU intensive than `!!/bisect`, so should be used if you're focusing exclusively on numbers.
 
-Additionally, you can clone this project locally and use the command `./util.py bisect "<string>"` for local testing.
+Since `bisect` is computationally intensive, the `test` commands are preferred if you're only interested in whether something would be caught. The `bisect` command should be reserved for when you need to know exactly which entry in the watch/blacklist would be responsible for the detection.
+
+Additionally, for offline testing, you can clone this repository locally and run the command `./util.py bisect "<string>"`.
+
+If your intention is merely to check whether something is already on a list with the intention of adding it if it is not, then just go ahead and issue the command to add it. SmokeDetector will automatically run the equivalent of the `test` command and reply to you with a warning if what you attempted to add would already be caught by an item on one of the lists. Otherwise, it will be added. In other words: don't ask to add, just add.
 
 ## Privileged commands as reply
 
