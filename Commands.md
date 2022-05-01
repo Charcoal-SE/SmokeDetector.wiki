@@ -1,15 +1,24 @@
 This wiki page contains a list of commands and their explanation.
 
 ## Executing commands and giving feedback
+
 SmokeDetector commands and feedback are provided to SmokeDetector as chat messages in one of the rooms in which SmokeDetector is listening for commands (see the [list of chat rooms](https://charcoal-se.org/smokey/Chat-Rooms)). Feedback can be given either as a [reply to a post](#user-content-privileged-commands-as-reply), or using [the `sd` prefix](#user-content-shortcut-commands) in a message which is not a reply. Commands are in the format `!!/<command text>` or `sdc <command text>`, which are entered in new chat messages, not as replies.
 
 In order to keep this list of commands more concise, SmokeDetector commands are listed here in their `!!/<command text>` form, but all of them are able to be used with the `sdc <command text>` syntax.
 
 As an example, the following two commands are equivalent:
+
 ```
 !!/alive
 sdc alive
 ```
+
+### Silent mode
+
+If you don't want SmokeDetector to reply when executing a command, you can add a hyphen (`-`) at the end, like `fp-`. This is a good practice to cut down on chatroom clutter. Note that SmokeDetector will always report any errors, even if a trailing `-` is present. The hyphen can be placed after the command itself or after its parameters.
+
+All commands support the silent mode. It's more commonly used when replying to spam reports, managing black- and white-list, and managing chat notifications.
+
 ## Commands for everyone
 
 These commands can be executed by everyone.
@@ -17,8 +26,8 @@ These commands can be executed by everyone.
 - `!!/alive` or `!!/live` — Replies a random message taken from a list so you can see that SmokeDetector is still running. 
 - `!!/status` — Shows the UTC date when SmokeDetector started running.
 - `!!/ms-status` — Shows the status of metasmoke. If SmokeDetector is unable to communicate with metasmoke, then SmokeDetector will assume that metasmoke is down and continue processing posts and reporting them into chat without attempting to communicate with metasmoke.
-- `!!/ping-failure-counter`, `!!/ping-failure` `!!/internal-counter`, `!!/counter` - Shows the counter value used for metasmoke status auto switch. A negative value indicates consecutive successes while a positive value indicates consecutive failures. This is to be distinguished with the failure count shown by `!!/ms-status`.
-- `!!/stat` - Shows post scanning statistics.
+- `!!/ping-failure-counter`, `!!/ping-failure` `!!/internal-counter`, `!!/counter` — Shows the counter value used for metasmoke status auto switch. A negative value indicates consecutive successes while a positive value indicates consecutive failures. This is to be distinguished with the failure count shown by `!!/ms-status`.
+- `!!/stat` — Shows post scanning statistics.
 - `!!/rev` or `!!/ver` — Shows the running Git revision.
 - `!!/help`, `!!/info`, `!!/commands` — Shows a small help message about SmokeDetector.
 - `!!/apiquota` — Shows the remaining API quota of SmokeDetector.
@@ -33,13 +42,19 @@ These commands can be executed by everyone.
 - `!!/whois blacklister` — Replies with a list of blacklisters (and who's currently in the room). Aliases for `blacklister` include: `blacklist_manager`, `blacklisters`, `code_admin`, and `codeadmins`.
 - `!!/amiprivileged` — Lets you know if you are in the list of privileged users
 - `!!/amiblacklistprivileged` — Lets you know whether or not you have blacklist manager privileges (i.e. you can blacklist without approval)
-- `!!/notify <chatroom_ID_number> <site_domain> [0|False]` — Tells SmokeDetector to ping you, in the given chatroom, when SD reports a post into that room where the SE post is on the specified `site_domain`. If "0" or "False" (requires a capital "F") are supplied as a third argument, then the notifications are only added to reports when you are in the chat room for which you're adding the notification. Please don't use the "only notify when present in the room" feature in rooms where there's a substantial volume of reports.  
-  Example:  `!!/notify- 89 parenting.stackexchange.com`  
-  Note: Please use the squelch suffix (`-`) and avoid spamming the chat room with too many requests (i.e. `!!/notify-`). See [this chat message](http://chat.meta.stackexchange.com/transcript/message/4157790#4157790) and the surrounding context.  
-  Note 2: The list of who to notify is maintained separately by each SmokeDetector instance. This means that if the active instance is switched to a different one, you will need to run a `!!/notify-` command again, if you haven't previously done so for the newly active SmokeDetector instance.  
-  Note 3: Please also note that it is **your responsibility** to remain `@` pingable in the requested room. To be `@` pingable in a room, you need to either A) be present in that room at the time of the ping; or B) if you've posted a message in that room, then you are `@` pingable for 7 days after the last time you've entered that room. If you don't meet those conditions, then an `@` ping will not work.  
-  Note 4: The notifications are appended as part of regular SmokeDetector reports. SmokeDetector doesn't post special messages just for the pings. If SmokeDetector is not already configured to report posts from the `<site_domain>` you've specified into the `<chatroom_ID_number>` room you've selected, then the `!!/notify` command won't cause additional notification messages to be sent to that room. If you want SmokeDetector to make reports into a room, that's best set up semi-permanently by modifying the [rooms.yml file](https://github.com/Charcoal-SE/SmokeDetector/blob/master/rooms.yml) ([instructions](https://charcoal-se.org/smokey/Rooms-configuration)), but there are many options and changes potentially impact SmokeDetector performance, due to chat rate-limiting, so please ask/consult in [Charcoal HQ](https://chat.stackexchange.com/rooms/11540/charcoal-hq) before modifying that file or doing an `!!/invite` (see below). It's also possible to temporarily invite SmokeDetector into a room with `!!/invite`, but it's easy to get the syntax for that incorrect.
-- `!!/unnotify <chatroom_ID_number> <site_domain>` — Cancels the previously set notification.  Also, accepts the silent mode suffix&nbsp;(`-`).
+- `!!/notify <chatroom_ID_number> <site_domain> [0|False]` — Tells SmokeDetector to ping you, in the given chatroom, when SD reports a post into that room where the SE post is on the specified `site_domain`. If "0" or "False" (requires a capital "F") are supplied as a third argument, then the notifications are only added to reports when you are in the chat room for which you're adding the notification. Please don't use the "only notify when present in the room" feature in rooms where there's a substantial volume of reports.
+
+  Example:  `!!/notify- 89 parenting.stackexchange.com`
+
+  Note: Please use the squelch suffix (`-`) and avoid spamming the chat room with too many requests (i.e. `!!/notify-`). See [this chat message](http://chat.meta.stackexchange.com/transcript/message/4157790#4157790) and the surrounding context.
+
+  Note 2: The list of who to notify is maintained separately by each SmokeDetector instance. This means that if the active instance is switched to a different one, you will need to run a `!!/notify-` command again, if you haven't previously done so for the newly active SmokeDetector instance.
+
+  Note 3: Please also note that it is **your responsibility** to remain `@` pingable in the requested room. To be `@` pingable in a room, you need to either A) be present in that room at the time of the ping; or B) if you've posted a message in that room, then you are `@` pingable for 7 days after the last time you've entered that room. If you don't meet those conditions, then an `@` ping will not work.
+
+  Note 4: The notifications are appended as part of regular SmokeDetector reports. SmokeDetector doesn't post special messages just for the pings. If SmokeDetector is not already configured to report posts from the `<site_domain>` you've specified into the `<chatroom_ID_number>` room you've selected, then the `!!/notify` command won't cause additional notification messages to be sent to that room. If you want SmokeDetector to make reports into a room, that's best set up semi-permanently by modifying the [`rooms.yml` file](https://github.com/Charcoal-SE/SmokeDetector/blob/master/rooms.yml) ([instructions](https://charcoal-se.org/smokey/Rooms-configuration)), but there are many options and changes potentially impact SmokeDetector performance, due to chat rate-limiting, so please ask/consult in [Charcoal HQ](https://chat.stackexchange.com/rooms/11540/charcoal-hq) before modifying that file or doing an `!!/invite` (see below). It's also possible to temporarily invite SmokeDetector into a room with `!!/invite`, but it's easy to get the syntax for that incorrect.
+
+- `!!/unnotify <chatroom_ID_number> <site_domain>` — Cancels the previously set notification.
 - `!!/unnotify-all` - Removes all notifications.
 - `!!/willbenotified <chatroom_ID_number> <site_domain>` — Reports whether you will be pinged, in the given room, about spam on the given site.
 - `!!/allnotificationsites <chatroom_ID_number>` — Shows all sites that you will be pinged for in the given room.
@@ -49,8 +64,10 @@ These commands can be executed by everyone.
 
 ## Commands as reply for everyone
 
-- `why` — Shows the reason that SmokeDetector caught a post.  
+- `why` — Shows the reason that SmokeDetector caught a post.
+
   Note that `why` data is only kept for the last 50 reports. If you need to see older data, it can be found in the post record on Metasmoke.
+
 - `autoflagged` — Returns if the post was autoflagged or not, and if so, what users were used.
 
 ## Privileged commands
@@ -152,7 +169,7 @@ These commands require privileges and have to be posted as a reply to a message 
 
 User-friendly syntax:
 
-- use `spam` or `rude` or `abusive` or `offensive` for posts that should be flagged as such (equivalent to `tpu-`; see below)
+- use `spam`, `rude`, `abusive` or `offensive` for posts that should be flagged as such (equivalent to `tpu-`; see [Aliases](#Aliases) below)
 - use `v`, `vand` or `vandalism` for posts that have been vandalised and the vandalism edit should be rolled back (equivalent to `tp-`)
 - use `notspam` if the post should not be flagged (equivalent to `fp-`)
 
@@ -167,11 +184,9 @@ Complete list:
 - `delete`, `del`, `remove` or `gone` — Deletes a message of SmokeDetector. This has been disabled in CHQ for reports due to the reasons [listed below](#a-note-on-message-deletion). But if you really need to delete a report, use `sd delete-force`.
 - `postgone` — Edits out the post link of a SmokeDetector report. If in CHQ, this should be used sparingly. 
 
-## Silent mode and aliases
+## Aliases
 
-If you don't want SmokeDetector to reply when executing a command add a `-` sign at the end, for example, `fp-`. This is a good practice to cut down on chatroom clutter.  Note that SmokeDetector will always report any errors, even if the `-` is present. The hyphen can be placed after the command itself or after its parameter. The following commands support silent mode: replying to spam reports, managing black- and white-list, and managing chat notifications.
-
-Also, some frequently used commands have one-letter aliases or convenient words that can be used instead:
+Some frequently used commands have one-letter aliases or convenient words that can be used instead:
 
 |   Command | Alias of |
 |----------:|----------|
@@ -188,6 +203,7 @@ Also, some frequently used commands have one-letter aliases or convenient words 
 |         n | naa-     |
 
 ## A note on message deletion
+
 Messages by SmokeDetector can be deleted within 2 minutes after they were posted by using the `del`, `remove`, or `gone` commands. After 2 minutes are up, SmokeDetector cannot delete its own messages in response to those commands, so any deletion after that window must be done by a moderator.
 
 Messages will also be deleted in *Tavern on the Meta* and *SO Close Vote Reviewers*, or *Raiders of the Lost Downboat* if the relevant post is deleted or marked as false positive before the 2-minute window is up.
