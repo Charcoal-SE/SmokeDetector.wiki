@@ -32,9 +32,10 @@ These commands can be executed by everyone.
 - `!!/help`, `!!/info`, `!!/commands` — Shows a small help message about SmokeDetector.
 - `!!/apiquota` — Shows the remaining API quota of SmokeDetector.
 - `!!/queuestatus` — Shows the queue status of BodyFetcher.
+- `!!/threads` — Returns a description of current threads, for debugging.
 - `!!/blame` — Chooses randomly from a list of people who have talked recently in the room.
 - `!!/lick`, `!!/wut`, `!!/coffee`, `!!/tea`, and `!!/brownie` — better versions of `!!/alive`, aka "fun" commands.
-- `!!/location` — Replies with the current location, as set in the `config` file.
+- `!!/location` — Replies with the current location, as set in the `config` file. Aliases for `location` include: `version`, `rev`, and `ver`.
 - `!!/test site=<site_domain> <string>` — Runs `<string>` against the filter as if it appeared in a question title, body, or username. To test specifically, use `!!/test-a` for answer, `!!/test-q` for question body, `!!/test-t` for title, or `!!/test-u` for username. Note that the site is optional. If site is present, the command will use filters for that site.
 - `!!/isblu`, `!!/iswlu` — Checks if a user is blacklisted/whitelisted. Two formats are accepted: `<profile_URL>` or `<user_ID> <site_name>`
 - `!!/whoami` — Replies with the bot's user id for that site
