@@ -59,8 +59,8 @@ These commands can be executed by everyone.
 - `!!/willbenotified <chatroom_ID_number> <site_domain>` — Reports whether you will be pinged, in the given room, about spam on the given site.
 - `!!/allnotificationsites <chatroom_ID_number>` — Shows all sites that you will be pinged for in the given room.
 - `!!/scan <post URL 1> [<post URL 2> [...<post URL 5>]] ["custom scan reason"]` — Directs SmokeDetector to scan a post. This is useful when you're not sure if a post is spam and don't want to report it. Smokey will go through all the usual processes of scanning a post and report it if it's spam, and will tell you that it's not spam otherwise. If you're sure it's spam but it isn't being caught, use `!!/report` instead. A custom scan reason may be supplied. If you include a custom reason, it's required to be enclosed in double quotation marks (e.g. `"custom scan reason"`).
-- `!!/deobfuscate_number <pattern>` — Show the result of deobfuscating the number pattern.
-- `!!/normalize_number <pattern>` — Show the number normalizations for a number pattern.
+- `!!/deobfuscate-number <pattern>` — Show the result of deobfuscating the number pattern.
+- `!!/normalize-number <pattern>` — Show the number normalizations for a number pattern.
 
 ## Commands as reply for everyone
 
