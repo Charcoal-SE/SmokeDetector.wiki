@@ -63,7 +63,10 @@ Accepted keyword arguments are:
 - `question`, `answer`: Whether the check is designed for questions and answers. For example, you probably want to specify `answer=False` for a "bad question" check. Note that they're in the singular form.
 - `stripcodeblocks`: Whether code blocks `like this` should be stripped before running the check.
 - `whole_post`: See below
-- `disabled`: Just a neat way to create a rule without putting it into production 😃.
+- `disabled`: Just a neat way to create a rule without putting it into production 😃. If turthy, then the `Rule` is not added to those used by `FindSpam`.
+- `elapsed_time_reporting`: Allows you to specify the type and minimum elapsed time to report as an issue for that specific test. IF not supplied, then the default values will be used. This can be used in development to have logging of how long your new test is taking to process. In production, if you are not going to use the default values, then the times should be set such that logging and reporting into chat are actually *exceptional* cases which indicate an issue which should be addressed.
+- `rule_id`: Every test mush have a `rule_id`. This value is used to uniquely identify the test, as multiple tests can have the same `reason`. However, for the first, and only the first, test which uses a specific `reason`, the `rule_id` will, by default if not explicitly specified, be assigned a value identical to the `reason`. Thus, no value for the `rule_id` needs to be explicitly specified for the first test, and only the first, test that uses a particular `reason`.
+- `skip_creation_sanity_check`: If truthy, it prevents running `Rule.sanity_check()` upon creation of the `Rule`. This is used on the main blacklist and watchlist rules, because the regular expression text for them doesn't exist at the time they are created and `Rule.sanity_check()` validates that the test has either a function to call or regular expression text.
 
 The default values for those options are:
 
