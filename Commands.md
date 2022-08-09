@@ -54,6 +54,8 @@ These commands can be executed by everyone.
 
   Note 4: The notifications are appended as part of regular SmokeDetector reports. SmokeDetector doesn't post special messages just for the pings. If SmokeDetector is not already configured to report posts from the `<site_domain>` you've specified into the `<chatroom_ID_number>` room you've selected, then the `!!/notify` command won't cause additional notification messages to be sent to that room. If you want SmokeDetector to make reports into a room, that's best set up semi-permanently by modifying the [`rooms.yml` file](https://github.com/Charcoal-SE/SmokeDetector/blob/master/rooms.yml) ([instructions](https://charcoal-se.org/smokey/Rooms-configuration)), but there are many options and changes potentially impact SmokeDetector performance, due to chat rate-limiting, so please ask/consult in [Charcoal HQ](https://chat.stackexchange.com/rooms/11540/charcoal-hq) before modifying that file or doing an `!!/invite` (see below). It's also possible to temporarily invite SmokeDetector into a room with `!!/invite`, but it's easy to get the syntax for that incorrect.
 
+  Note 5: Notifications are also appended to some of the non-report messages SmokeDetector posts in chat, if the user has specified an appropriate value for `site_domain`. The available non-site `site_domain` values are: "/standby", "/autoflag_fp", "/ci", and "/failover".
+
 - `!!/unnotify <chatroom_ID_number> <site_domain>` — Cancels the previously set notification.
 - `!!/unnotify-all` - Removes all notifications.
 - `!!/willbenotified <chatroom_ID_number> <site_domain>` — Reports whether you will be pinged, in the given room, about spam on the given site.
