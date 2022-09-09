@@ -29,7 +29,7 @@ Self-vandalism is where a user vandalises their own post by replacing all its us
 
 When handling reports of self-vandalism, in addition to giving feedback to SD, you should also roll back the vandalizing edit and leave a comment warning the user not to do so again. For example:
 
-> `Do not vandalize your posts. By posting on this site, you've irrevocably granted the Stack Exchange network the right to distribute that content under the [CC BY-SA 4.0 license](//creativecommons.org/licenses/by-sa/4.0/) for as long as it sees fit to do so. For alternatives to deletion, see: [I've thought better of my question; can I delete it?](https://<sitename>.com/help/what-to-do-instead-of-deleting-question)`
+> `Do not vandalize your posts. By posting on this site, you've irrevocably granted the Stack Exchange network the right to distribute that content under the [CC BY-SA 4.0 license](//creativecommons.org/licenses/by-sa/4.0/) for as long as it sees fit to do so. For alternatives to deletion, see: [I've thought better of my question; can I delete it?](/help/what-to-do-instead-of-deleting-question)`
 
 We hope that most users, when warned, won't try to vandalize their posts again, making it a one-time incident. Thus, the aliases `v`, `vand`, and `vandalism` do not automatically add the user to the blacklist. However, if, based on your experience and discretion, you think the user is likely to continue vandalizing that post or others, you *may* choose to add them to the blacklist by explicitly giving [`tpu-`](Commands#privileged-commands-as-reply) feedback.
 
