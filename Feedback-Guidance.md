@@ -27,11 +27,19 @@ If all of those conditions are true, then self-promotion is not spam and therefo
 ## Self-vandalism
 Self-vandalism is where a user vandalises their own post by replacing all its useful content with something like "xxxxxxxxxxxxxxxxxxxxxxxx", or "deleted deleted deleted". At a system level, we want to catch and correct this type of activity. Therefore, for self-vandalism, use [`tp-`](Commands#privileged-commands-as-reply) (or one of its aliases, such as `v`, `vand` or `vandalism`).
 
-When handling reports of self-vandalism, in addition to giving feedback to SD, you should also roll back the vandalizing edit and leave a comment warning the user not to do so again. For example:
+If the user has vandalized the post more than once and/or more than one post, then you should raise an "in need of moderator intervention" flag explaining that the user is vandalizing their posts and/or persistently vandalizing a single post.
+
+*If you have full editing privileges* on the Stack Exchange site where the vandalism occurred, then when handling reports of self-vandalism, in addition to giving `tp` feedback to SD, you should also roll back the vandalizing edit and leave a comment warning the user not to do so again. For example:
 
 > `Do not vandalize your posts. By posting on this site, you've irrevocably granted the Stack Exchange network the right to distribute that content under the [CC BY-SA 4.0 license](//creativecommons.org/licenses/by-sa/4.0/) for as long as it sees fit to do so. For alternatives to deletion, see: [I've thought better of my question; can I delete it?](/help/what-to-do-instead-of-deleting-question)`
 
-We hope that most users, when warned, won't try to vandalize their posts again, making it a one-time incident. Thus, the aliases `v`, `vand`, and `vandalism` do not automatically add the user to the blacklist. However, if, based on your experience and discretion, you think the user is likely to continue vandalizing that post or others, you *may* choose to add them to the blacklist by explicitly giving [`tpu-`](Commands#privileged-commands-as-reply) feedback.
+We hope most users, when warned, won't try to vandalize their posts again, making it a one-time incident.
+
+If you do not have familiarity with the Stack Exchange site on which the vandalism occurred from activity other than responding to SmokeDetector reports, then you should not leave the above comment, as Charcoal has a policy that Charcoal members responding to SmokeDetector reports should not comment on posts reported by SmokeDetector unless they are familiar with that Stack Exchange site from activities other than those related to Charcoal.
+
+Other than rolling back the vandalism and leaving a comment like the one shown above, there's really nothing that non-moderators can do to stop the user from vandalizing their posts. If the user continues, then in order to resolve the situation, a moderator needs to step in and either suspend the user and/or lock the post(s). You *should not* get into a rollback war with the user by repeatedly reverting vandalism on the same post. Once the vandalism has been rolled back once or twice, then the situation should be left to moderators, because regular users just don't have the ability to actually resolve the situation, if the vandal continues to vandalize their posts.
+
+The aliases `v`, `vand`, and `vandalism` do not automatically add the user to the blacklist. In general, you should not add the user to the user blacklist. There isn't much benefit to having every post by the user's be reported, and there are drawbacks. If the user is added to the user blacklist, then their posts will be reported for *both* the vandalism edits *and* the rollbacks to restore the original version. That tends to be disruptive and somewhat hides the actual vandalism reports. So, in general, don't put vandals on the user blacklist. There are times when adding the user to the user blacklist is reasonable. Usually, that's when the content they are replacing their posts with is rude/abusive, which should be reverted more rapidly, if possible.
 
 ## Posts containing only garbage
 For posts containing no understandable content (e.g. "dfajiojaifojadiofjadhiga"), these should be given `tp` or `tpu` feedback, because we would want a system-level block of this content.
