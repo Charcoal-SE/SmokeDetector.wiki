@@ -34,6 +34,7 @@ The [`protocol`](https://docs.python.org/3/library/pickle.html#data-stream-forma
 
 
 ## Text files
+
 | File (location) | What |
 |----------|---------------|
 | bodyfetcherQueueTimings.txt (./pickles) | Historical timing data for each launch of a scan for a site. |
@@ -41,6 +42,7 @@ The [`protocol`](https://docs.python.org/3/library/pickle.html#data-stream-forma
 | errorLog.txt (./) | Errors logged by nocrash.py |
 
 ## Database
+
 | File (location) | What |
 |----------|---------------|
 | errorLogs.db (./) | Errors which the SmokeDetector instance has encountered during operation other than in nocrash.py (i.e. while the SmokeDetector instance is running its primary code. |
