@@ -1,6 +1,6 @@
 Each SmokeDetector instance stores a number of data files within its repository directory. These are used to hold state between reboots and for debugging.
 
-## Pickles
+## [Pickles](https://docs.python.org/3/library/pickle.html)
 All pickles are stored in the "./pickles" directory.
 
 The [`protocol`](https://docs.python.org/3/library/pickle.html#data-stream-format) which is used is, currently, [`pickle.HIGHEST_PROTOCOL`](https://docs.python.org/3/library/pickle.html#pickle.HIGHEST_PROTOCOL). Protocol 5 is only supported in Python >= 3.8. We, currently, support Python 3.10 <= X <= 3.7. This means that SmokeDetector instances which are running in Python 3.7 will not be able to read pickle files created by SmokeDetector instances which are running with Python >= 3.8. In the vast majority of cases, this shouldn't be an issue, because the pickles are intended to be read by the instance which created them. This should be/will be changed to use the highest protocol which is supported by the lowest Python version we support, which, currently, means protocol 4.
