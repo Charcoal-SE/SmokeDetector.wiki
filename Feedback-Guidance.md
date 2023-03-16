@@ -5,7 +5,7 @@ For guidance on when or why to watch or blacklist something, see
 
 
 ## Generic Guidance
-In very general terms, the litmus test for whether you should use [`k`](Commands#silent-mode-and-aliases) or [`f`](Commands#silent-mode-and-aliases) is this:
+In very general terms, the litmus test for whether you should use [`k`](Commands#aliases) or [`f`](Commands#aliases) is this:
 
 > If SmokeDetector was implemented as a system-level block, would we want to catch this type of activity?
 
@@ -44,7 +44,7 @@ The feedback aliases `v`, `vand`, and `vandalism` do not automatically add the u
 ## Posts containing only garbage
 For posts containing no understandable content (e.g., "dfajiojaifojadiofjadhiga"), these should be given `tp` or `tpu` feedback, because we would want a system-level block of this content.
 
-However, if you choose to raise a flag, you want to be a bit more nuanced about which flag you use. [Shog9's answer on MSE](https://meta.stackexchange.com/a/234035) indicates that, in the vast majority of cases, almost any flag works, but that he's partial to "rude or abusive" (R/A), as those flags get the post deleted faster. For users with more than a very small amount of reputation, you [should stay away from red-flags (spam or R/A)](https://chat.stackoverflow.com/transcript/41570?m=26705146) ([MSE](https://meta.stackexchange.com/a/58035)). Instead, give the user the benefit of doubt by raising a "not an answer" (NAA) flag. In addition, be aware that which flags are acceptable for this type of content are different on *some* individual sites. On some sites, flags other than "rude or abusive" and NAA may be declined (e.g., some sites will decline spam flags on this type of content: [physics](https://physics.meta.stackexchange.com/q/10875)).
+However, if you choose to raise a flag, you want to be a bit more nuanced about which flag you use. [Shog9's answer on MSE](https://meta.stackexchange.com/a/234035) indicates that, in the vast majority of cases, almost any flag works, but that he's partial to "rude or abusive" (R/A), as those flags get the post deleted faster. For users with more than a very small amount of reputation, you [should stay away from red-flags (spam or R/A)](https://chat.stackoverflow.com/transcript/41570?m=26705146) ([MSE](https://meta.stackexchange.com/a/58035)). Instead, give the user the benefit of the doubt by raising a "not an answer" (NAA) flag. In addition, be aware that which flags are acceptable for this type of content are different on *some* individual sites. On some sites, flags other than "rude or abusive" and NAA may be declined (e.g., some sites will decline spam flags on this type of content: [physics](https://physics.meta.stackexchange.com/q/10875)).
 
 ## Foreign-language posts on English sites (or vice versa)
 Most sites on Stack Exchange are English-only, but some permit (or require) other languages. Posts which are in a language other than those used on the site where they were posted are handled largely based on their translation into the appropriate language, with the exception that answers are either NAA or TP, depending on content. Questions are FP and answers are NAA, unless a translation indicates the post contains text which would be considered TP (i.e., if it's spam or R/A, the correct feedback is `k`). Being in the wrong language for the site *alone* doesn't make a post a true positive. Typically, most of these can be determined by using automated translation (e.g., [Google Translate](http://translate.google.com)). However, it's sometimes necessary to get the opinion of a native speaker. We have a [list of people who have indicated they are willing and able to review posts in some languages other than English](https://charcoal-se.org/pings/langs).
@@ -59,9 +59,9 @@ Note that **we're not aiming to catch plagiarism**. Noticing that a post that is
 As to flagging, plagiarism is usually handled by raising an "in need of moderator intervention" flag in which you explain that it's plagiarism and provide a link to the original source (or at least explain why you think it's plagiarism). Plagiarism on its own is not normally handled with either spam or R/A flags. 
 
 ## AI-generated content (e.g., ChatGPT)
-Posts whose content is generated using AI tools (such as ChatGPT) should be handled just like plagiarism&mdash;see above.
+Posts whose content is generated using AI tools (such as ChatGPT) should be handled just like [plagiarism](#plagiarism).
 
-Note that some spammers are now using ChatGPT and similar tools to hide their spam in posts that look superficially plausible. Such posts are spam, independent of whether they are AI-generated, and should be marked as `tp`. If not reported, they should be (using the `!!/report` command). In every respect, spam should be treated and handled as spam, regardless of its origins.
+Note that some spammers are now using ChatGPT and similar tools to hide their spam in posts that look superficially plausible. Such posts are spam, independent of whether they are AI-generated, and should be marked as `k`. If not reported, they should be (using the `!!/report` command). In every respect, spam should be treated and handled as spam, regardless of its origins.
 
 However, if the post is not spam or rude/abusive, but just AI-generated content, then look to see whether the AI-generated content is properly referenced as per [the referencing requirements](https://meta.stackexchange.com/help/referencing) and [the official policy from staff in response to the question "Is attribution required for machine-generated text when posting on Stack Exchange?"](https://meta.stackexchange.com/a/384648). If the AI-generated content is *not* properly attributed, then it's effectively plagiarism, in violation of network-wide policy, and, thus, should be marked as `tp`. Otherwise, properly-referenced AI generated content is either NAA (`n`) or false-positive (`fp`).
 
@@ -74,7 +74,7 @@ Some people use *f\*cking* as an emphatic synonym for *very*. These posts usuall
 
 If there's no content to salvage, then `tp-` is appropriate&mdash;or `tpu-`, if you feel the post indicates the user may repeat similar content, such that we would want to block them at the system level.
 
-Note that the rules are different when a post is edited by its author in a way that is offensive; such cases should be handled as self-vandalism (see above). Basically, vandalism of a post that adds offensive language is `tp-`, as we would've wanted that edit to be blocked by the system.
+Note that the rules are different when a post is edited by its author in a way that is offensive; such cases should be handled as [self-vandalism](#self-vandalism). Basically, vandalism of a post that adds offensive language is `tp-`, as we would've wanted that edit to be blocked by the system.
 
 ## NAA feedback
 NAA feedback has sometimes been a little confusing. Using `n` as your feedback should, in general, be done when:
