@@ -211,7 +211,9 @@ Some frequently used commands have one-letter aliases or convenient words that c
 |     abuse | tpu-     |
 |   abusive | tpu-     |
 | offensive | tpu-     |
+|       r/a | tpu-     |
 |         v | tp-      |
+|      vand | tp-      |
 | vandalism | tp-      |
 |         n | naa-     |
 
