@@ -20,10 +20,12 @@ In theory, anyone can be added to the privilege list. In practice, this doesn't 
 
 These are all general guidelines, rather than hard limits. Really, we're just checking to make sure that you're a sane person who won't abuse the system. We understand that there are cases of users who have little apparent activity who can be excellent at moderation; we're also aware that the converse is true. Take note of what's mentioned here, but also remember that requests are judged on a case-by-case basis.
 
-#### For moderators
+#### For Stack Exchange moderators and Community Managers
 If you're a Stack Exchange network moderator, **you're automatically privileged** with SmokeDetector in [Charcoal HQ](http://chat.stackexchange.com/rooms/11540/charcoal-hq) by default (and in [SOCVR](http://chat.stackoverflow.com/rooms/41570/so-close-vote-reviewers) if you are a Stack Overflow moderator). You don't need to be added to the explicit privilege lists, as your diamond also gives you privileges with SmokeDetector. We assume that moderators are, on the whole, pretty good at moderation.
 
 Moderators can also see additional information on their [site dashboard](https://metasmoke.erwaysoftware.com/sites/dash) in relation to spammers and autoflagging participants.
+
+Moderators and Community Managers are routinely given both the [Flagger](https://charcoal-se.org/smokey/Privileges#flagger-ms) and [Reviewer](https://charcoal-se.org/smokey/Privileges#reviewer-ms) roles on metasmoke. Granting those roles is, however, a manual process and mistakes or oversights happen. If you are a moderator or Community manager and don't have those roles, please feel free to ping a [metasmoke administrator](https://charcoal-se.org/people#admins) in the [Charcoal HQ](https://chat.stackexchange.com/rooms/11540/charcoal-hq) chat room.
 
 <sup>Diamond-based privileges apply to any room you have a diamond in. This means, in effect, they extend across one entire chat server (two if you're an SO or MSE mod; three if you're an SO _and_ MSE mod - looking at you, ChrisF). Diamond privileges _do not inherit_ like normal privileges do - if your privileges in CHQ are based on your diamond, they will not inherit to Tavern on the Meta.</sup>
 
@@ -49,11 +51,12 @@ This privilege level allows you to:
 Technically, this privilege is granted in the Smoke Detector source code by adding the user's numeric account ID to the `privileged_users` list for the room in question.  When this is in place, the `!!/amiprivileged` chat command will cause Smoke Detector to reply "✓ You are a privileged user".
 
 ### Flagger (MS)
-Everyone who signs up to metasmoke gets this by default (unless that's turned off, which it usually isn't).
 * Allows you to set up your account so that it will be used for autoflagging
 
+Given the number of accounts which are set up by spammers and trolls, this role is usually granted manually. Accounts which are associated with a Stack Exchange account and are, potentially, able to participate in flagging across the network (i.e. has the association bonus) and which have been in existence for some time are generally given this role once a metasmoke admin becomes aware of the new account. There are, however, no hard requirements. Under normal circumstances, the creation of an account is automatically reported in [Charcoal HQ](https://chat.stackexchange.com/rooms/11540/charcoal-hq) chat room and acted upon to grant this role, or not, when a [metasmoke admin](https://charcoal-se.org/smokey/Privileges#admin-ms) sees it. You are welcome to enter the [Charcoal HQ](https://chat.stackexchange.com/rooms/11540/charcoal-hq) chat room  and request the role from a [metasmoke administrator](https://charcoal-se.org/people#admins).
+
 ### Reviewer (MS)
-Everyone who has SmokeDetector privileges is eligible to get the reviewer role. However, this process is not automatic, so you will need to [sign up for a metasmoke account](https://metasmoke.erwaysoftware.com/users/sign_up) so that an admin can grant it to you. 
+Everyone who has SmokeDetector privileges is eligible to get the reviewer role. However, this process is not automatic, so you will need to [sign up for a metasmoke account](https://metasmoke.erwaysoftware.com/users/sign_up) so that an admin can grant it to you. Moderators on any site in the Stack Exchange Network and Stack Exchange Community Managers are routinely given this role without asking for it, but it's a manual process, so might be missed when the account is first activated.
 
 This allows you to:
 * Review posts from the [metasmoke review queue](https://metasmoke.erwaysoftware.com/review)
