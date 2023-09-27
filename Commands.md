@@ -117,14 +117,17 @@ These commands manages the detection blacklists and whitelists. Except for the u
 
 The user-blacklist and user-whitelist are maintained *per SmokeDetector instance*. The SmokeDetector instances do not share these lists between themselves. Thus, if the SmokeDetector instance is switched, the new instance will only have a record of the entries on these lists which were added/removed while that instance was active.
 
+#### User-blacklist
 **The user-blacklist** is a dynamic list of users which will have any post of theirs reported by SmokeDetector anytime one of their posts is scanned. Users are primarily added to the user-blacklist when someone gives <code>tp<b>u</b></code> feedback to a post the user has authored, or when one of their posts is manually reported to SmokeDetector with `!!/report` and the post would not have otherwise been detected. Users are automatically removed from the user-blacklist when `fp` feedback is given for a post they have authored. Users can also be explicitly added, removed, or their blacklist status determined with the following commands:
 
 - `!!/addblu <profile_URL>` or `!!/addblu <user_ID> <site_name>` — Adds a user to the user-blacklist (this means that any post by this user will be reported when scanned).
 - `!!/rmblu <profile_URL>` or `!!/rmblu <user_ID> <site_name>` — Removes a user from the user-blacklist.
 - `!!/isblu` Checks if a user is blacklisted. This command does not require privileges. Two formats are accepted: `!!/isblu <profile_URL>` or `!!/isblu <user_ID> <site_name>`
 
+#### User-whitelist
 **The user-whitelist** is a list of users for which posts will not be reported if the *only detections* of the post are on the user's username. If there are other detections triggered, then the post will be reported with the username detections included. Users are added to the list if their post receives <code>fp<b>u</b></code> feedback. Users can also be explicitly added, removed, or their whitelist status determined with the following commands:
 
+#### Commands
 - `!!/addwlu <profile_URL>` or `!!/addwlu <user_ID> <site_name>` — Adds a user to the user-whitelist. For posts by this user, if the only detections triggered for the post are on the username, then those detections alone will not cause the post to be reported.
 - `!!/rmwlu <profile_URL>` or `!!/rmwlu <user_ID> <site_name>` — Removes a user from the user-whitelist.
 - `!!/iswlu` Checks if a user is whitelisted. This command does not require privileges. Two formats are accepted: `!!/iswlu <profile_URL>` or `!!/iswlu <user_ID> <site_name>`
@@ -148,6 +151,7 @@ When adding to the blacklists, any entry in the watchlists which exactly matches
 
 The regexes for the keyword-blacklist and watchlist have `\b` prepended and appended to them prior to testing against post bodies, titles, and usernames. For both of those lists, the `i` and `s` flags are set (case insensitive and `.` matches newline). The other lists do not bookend the regexes with `\b` and only have the case insensitive flag, `i`, set. Note: the actual bookending begins the overall regex with `(?:^|\b|(?w:\b))` and ends it with `(?:\b|(?w:\b)|$)`. [The documentation](https://pypi.org/project/regex/#unicode-line-separators) for the `regex` package briefly describes what the `w` (word) flag in the bookending does.
 
+##### Commands
 - `!!/blacklist` — **This command has been deactivated.** Use one of the four specialized blacklist commands instead, which are shown below. If run, this command will post a help message in chat.
 - `!!/blacklist-keyword <regex>` — Adds a regular expression pattern to the [list of bad keywords](https://github.com/Charcoal-SE/SmokeDetector/blob/master/bad_keywords.txt). Prior to being used, all regexes on this list automatically have `\b` added to the start and end of the regex. Regular expressions on this list are tested against post bodies, post titles, and usernames.
 - `!!/blacklist-username <regex>` — Adds a regular expression pattern to the [username blacklist](https://github.com/Charcoal-SE/SmokeDetector/blob/master/blacklisted_usernames.txt).  Regexes on this list do *not* have `\b` added to the start and end of the regex. These regexes are tested only against usernames.
@@ -156,12 +160,27 @@ The regexes for the keyword-blacklist and watchlist have `\b` prepended and appe
 
 #### `-number` blacklists and watchlist
 
-The `-number` blacklist and watchlist are lists of numbers that are tested against post bodies, post titles, and usernames as text both verbatim and "normalized" (with everything but numbers removed).
+The `-number` blacklist and watchlist are lists of numbers that are tested against post bodies, post titles, and usernames as text both verbatim and "normalized" (with everything but numbers removed). The numbers lists are not based on regular expressions, but do support regex-like comments in the form of `(?#comment here)`. Comments are completely stripped from the entries prior to any checking. Number entries must have between 6 and 20 digits (inclusive).
 
+##### [North American Numbering Plan (NANP)](https://en.wikipedia.org/wiki/North_American_Numbering_Plan) numbers
+Numbers which are, potentially, [North American Numbering Plan (NANP)](https://en.wikipedia.org/wiki/North_American_Numbering_Plan) numbers will be tested both with and without the leading "1" country code. When adding a number, if Smoke Detector cann't determine that the number is very likely a NANP number or can't be a NANP number, Smoke Detector will respond asking for clarification as to if the number is a NANP number or not, or for `-force` to be used to have Smoke Detector assume that it is a NANP number. For clarification to Smoke Detector, to indicate that the number is a NANP number you can:
+* Begin the number with a `1` or `+1` followed by the 10 digits of the NANP number.
+* For the 10 digit number, use the format 123-456-7890 where the numbers are a valid NANP number.
+* Add `(?#IS NorAm)` to the entry.
+To indicate that the number is NOT a NANP number, you can
+* Add `(?#NO NorAm)` to the entry.
+
+##### How are number entries checked?
+The number entries are checked for in the test text in three different ways:
+1. An exact match. In order for a "number" to make an exact match, the pattern must begin with a digit or up to two of +,(,[, or { immediately followed by a digit. When adding new entries, they will be checked to verify that an exact match can be made. However, while it's preferred that entries be in a format compatible with making an exact match, it's not necessary for that to be the case, so you can use `-force` to add an entry which won't be able to make an exact match.
+2. Normalized. The entry is reduced to just numbers. The text being tested is reduced to just numbers with sequences between 6 and 20 digits (inclusive).
+3. Deobfuscated. The entry is reduced to just numbers. The characters in the text being tested is translated from a substantial number of Unicode characters which are sometimes used to obfuscate the representation of numbers into numbers and then reduced to just number sequences with between 6 and 20 digits (inclusive).
+
+##### Commands
 - `!!/watch-number <number text>` - Adds a number to the [watched number list](https://github.com/Charcoal-SE/SmokeDetector/blob/master/watched_numbers.txt). The text may contain non-number characters and is tested verbatim against potential spam. In addition, it's tested "normalized", which is with both the watched number text and the post reduced to numbers.
 - `!!/blacklist-number <number text>` — Adds a number to the [number blacklist](https://github.com/Charcoal-SE/SmokeDetector/blob/master/blacklisted_numbers.txt). The text may contain non-number characters and is tested verbatim against potential spam. In addition, it's tested "normalized", which is with both the blacklisted number text and the post reduced to numbers.
 
-##### Commands applicable to both `-number` and non- `-number` blacklists and watchlists (excluding the user-blacklist and user-whitelist described above)
+#### Commands applicable to both `-number` and non- `-number` blacklists and watchlists (excluding the user-blacklist and user-whitelist described above)
 
 - `!!/unwatch <regex>` or `!!/unwatch <number text>` - Removes a previously-added regular expression from the watchlist and/or a number from the number watchlist. Only blacklisters can use this command; it will only accept an exact match to a regular expression in the watchlist and/or an exact match to a number in the number watchlist.
 - `!!/unblacklist <regex>` or `!!/unblacklist <number text>` - Similar to `unwatch`, removes a previously-added regular expression from the blacklists and/or a number from the number blacklist. Only blacklisters can use this command. It will only accept an exact match to a regular expression in the blacklists and/or an exact match to a number in the number blacklist.
@@ -170,7 +189,7 @@ The `-number` blacklist and watchlist are lists of numbers that are tested again
 - `!!/bisect <text>` - Test the text against all of the entries on the blacklists and watchlists which are stored in the *.txt files and are manipulable using `!!/watch*`, `!!/unwatch`, `!!/blacklist*`, and `!!/unblacklist` commands. Notably, this does not include anything defined directly in findspam.py.
 - `!!/bisect-number <text>` - Test the text against the number blacklist and watchlist entries. It does not test against the regular expressions. This is substantially less SmokeDetector CPU intensive than `!!/bisect`, so should be used if you're focusing exclusively on numbers.
 
-Since `bisect` is computationally intensive, the `test` commands are preferred if you're only interested in whether something would be caught. The `bisect` command should be reserved for when you need to know exactly which entry in the watch/blacklist would be responsible for the detection.
+Since the `!!/bisect` command is computationally intensive, the `test` commands are preferred if you're only interested in whether something would be caught. The `bisect` command should be reserved for when you need to know exactly which entry in the watch/blacklist would be responsible for the detection. The `!!/bisect-number` command is not computationally intensive, so there isn't the same concern.
 
 Additionally, for offline testing, you can clone this repository locally and run the command `./util.py bisect "<string>"`.
 
