@@ -120,6 +120,7 @@ The user-blacklist and user-whitelist are maintained *per SmokeDetector instance
 #### User-blacklist
 The user-blacklist is a dynamic list of users which will have any post of theirs reported by SmokeDetector anytime one of their posts is scanned. Users are primarily added to the user-blacklist when someone gives <code>tp<b>u</b></code> feedback to a post the user has authored, or when one of their posts is manually reported to SmokeDetector with `!!/report` and the post would not have otherwise been detected. Users are automatically removed from the user-blacklist when `fp` feedback is given for a post they have authored. Users can also be explicitly added, removed, or their blacklist status determined with the following commands:
 
+##### Commands
 - `!!/addblu <profile_URL>` or `!!/addblu <user_ID> <site_name>` — Adds a user to the user-blacklist (this means that any post by this user will be reported when scanned).
 - `!!/rmblu <profile_URL>` or `!!/rmblu <user_ID> <site_name>` — Removes a user from the user-blacklist.
 - `!!/isblu` Checks if a user is blacklisted. This command does not require privileges. Two formats are accepted: `!!/isblu <profile_URL>` or `!!/isblu <user_ID> <site_name>`
@@ -127,7 +128,7 @@ The user-blacklist is a dynamic list of users which will have any post of theirs
 #### User-whitelist
 The user-whitelist is a list of users for which posts will not be reported if the *only detections* of the post are on the user's username. If there are other detections triggered, then the post will be reported with the username detections included. Users are added to the list if their post receives <code>fp<b>u</b></code> feedback. Users can also be explicitly added, removed, or their whitelist status determined with the following commands:
 
-#### Commands
+##### Commands
 - `!!/addwlu <profile_URL>` or `!!/addwlu <user_ID> <site_name>` — Adds a user to the user-whitelist. For posts by this user, if the only detections triggered for the post are on the username, then those detections alone will not cause the post to be reported.
 - `!!/rmwlu <profile_URL>` or `!!/rmwlu <user_ID> <site_name>` — Removes a user from the user-whitelist.
 - `!!/iswlu` Checks if a user is whitelisted. This command does not require privileges. Two formats are accepted: `!!/iswlu <profile_URL>` or `!!/iswlu <user_ID> <site_name>`
