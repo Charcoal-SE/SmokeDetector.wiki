@@ -162,7 +162,7 @@ The regexes for the keyword-blacklist and watchlist have `\b` prepended and appe
 
 The `-number` blacklist and watchlist are lists of numbers that are tested against post bodies, post titles, and usernames as text both verbatim and "normalized" (with everything but numbers removed). The numbers lists are not based on regular expressions, but do support regex-like comments in the form of `(?#comment here)`. Comments are completely stripped from the entries prior to any checking. Number entries must have between 6 and 20 digits (inclusive).
 
-##### [North American Numbering Plan (NANP)](https://en.wikipedia.org/wiki/North_American_Numbering_Plan) numbers
+##### North American Numbering Plan (NANP) numbers
 Numbers which are, potentially, [North American Numbering Plan (NANP)](https://en.wikipedia.org/wiki/North_American_Numbering_Plan) numbers will be tested both with and without the leading "1" country code. When adding a number, if Smoke Detector cann't determine that the number is very likely a NANP number or can't be a NANP number, Smoke Detector will respond asking for clarification as to if the number is a NANP number or not, or for `-force` to be used to have Smoke Detector assume that it is a NANP number. For clarification to Smoke Detector, to indicate that the number is a NANP number you can:
 * Begin the number with a `1` or `+1` followed by the 10 digits of the NANP number.
 * For the 10 digit number, use the format 123-456-7890 where the numbers are a valid NANP number.
