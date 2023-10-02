@@ -125,6 +125,10 @@ The user-blacklist is a dynamic list of users which will have any post of theirs
 - `!!/rmblu <profile_URL>` or `!!/rmblu <user_ID> <site_name>` — Removes a user from the user-blacklist.
 - `!!/isblu` Checks if a user is blacklisted. This command does not require privileges. Two formats are accepted: `!!/isblu <profile_URL>` or `!!/isblu <user_ID> <site_name>`
 
+##### Feedback
+- <code>tp<strong>u</strong></code> feedback adds the user to the user-blacklist. The addition of `u` to `tp` feedback indicates you desire to add the user the user-blacklist.
+- `fp` feedback removes the user from the user-blacklist, if they are currently on the user-blacklist.
+
 #### User-whitelist
 The user-whitelist is a list of users for which posts will not be reported if the *only detections* of the post are on the user's username. If there are other detections triggered, then the post will be reported with the username detections included. Users are added to the list if their post receives <code>fp<b>u</b></code> feedback. Users can also be explicitly added, removed, or their whitelist status determined with the following commands:
 
@@ -132,6 +136,9 @@ The user-whitelist is a list of users for which posts will not be reported if th
 - `!!/addwlu <profile_URL>` or `!!/addwlu <user_ID> <site_name>` — Adds a user to the user-whitelist. For posts by this user, if the only detections triggered for the post are on the username, then those detections alone will not cause the post to be reported.
 - `!!/rmwlu <profile_URL>` or `!!/rmwlu <user_ID> <site_name>` — Removes a user from the user-whitelist.
 - `!!/iswlu` Checks if a user is whitelisted. This command does not require privileges. Two formats are accepted: `!!/iswlu <profile_URL>` or `!!/iswlu <user_ID> <site_name>`
+
+##### Feedback
+- <code>fp<strong>u</strong></code> feedback adds the user to the user-whitelist. The addition of `u` to `fp` feedback indicates you desire to add the user the user-whitelist. Given that it's also `fp` feedback, the user is also removed from the user-blacklist, if they were on that list.
 
 ### Detection blacklists and watchlists
 
