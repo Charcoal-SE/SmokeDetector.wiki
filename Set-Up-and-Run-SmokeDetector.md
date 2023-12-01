@@ -34,13 +34,21 @@ If a file "rooms_custom.yml" exists in the SD directory, then it will be used *i
 At this point, you should be able to [run SmokeDetector using the instructions below](#running-smokedetector).
 
 ### Setting up an AWS EC2 linux instance for SmokeDetector
-Using a AWS EC2 instance can be a quick way to get an SD instance up and running. Based on reports from @iBug in chat, a T2.micro instance, what's available from the AWS Free Tier for 12 months, doesn't have enough CPU credits, at 6/hour, for the instance to be the active SD instance full-time. Brief testing with a T3.micro, 12 CPU credits/hour, indicated that it's not sufficient to run SD full-time without additional CPU charges. It's expected that a T3.small, 24 CPU credits/hour, should be sufficient for a full-time active SD instance. However, a T2.micro instance does appear to be enough for SD to run as a standby instance to fill in on an irregular basis without CPU charges, assuming it's not running for more than a couple/few hours. An additional note is that SD on the AWS Linux AMI described below did report some out of memory errors when running on a T3.micro (1GB) without any swap configured. On the other hand, SD functions on a AWS Lightsail instance with 512MB RAM and 2GB swap configured, but that Lightsail instance doesn't have enough CPU credits to operate SD for more than a few hours (and more *cannot* be purchased). On yet another hand, a t4g.nano, which has the same 512MB of RAM and 2GB of swap, but 2 vCPU compared to 1 vCPU for the low-end Lightsail, can be configured in unlimited modewith respect to CPU Credit usage, so can run SD indefinitely, just with *potential* substantial CPU credit charges if running full-time. The T4g.nano can also be significantly less expensive (~50%) than the lowest-end Lightsail, if run as a standby SD instance and the T4g.nano has been purchased as a reserved instance. [Note: the numbers for needed CPU credits mentioned above for T2 and T3 instances are old information. SD's code changed in 2022-05 which should have notably lowered the overall CPU usage and the above comparisons for T2 and T3 have not been updated.]
+Using a AWS EC2 instance can be a quick way to get an SD instance up and running. A T2.micro instance, what's available from the AWS Free Tier for 12 months, doesn't have enough CPU credits, at 6/hour, for the instance to be the active SD instance full-time. Makyen ran a t4g.small instance for a couple of years as the standby SD instance. During that time, it was clear that a t4g.small didn't earn enough CPU credits per hour, at 24/hour, to run SD full time. Running two t4g.small instances, for a cumulative 48 CPU credits per hour, and ping-ponging the active instance back-and forth as the available CPU credit ran out, indicated that 48 CPU credits per hour isn't sufficient to run SD full time, as of late 2023.
 
-To set-up a AWS EC2 instance for SD you can do the following:
+However, a T2.micro instance does appear to be enough for SD to run as a standby instance to fill in on a very irregular basis without CPU charges, assuming it's not running for more than a couple/few hours. An additional note is that SD on the AWS Linux AMI described below did report some out of memory errors when running on a T3.micro (1GB) without any swap configured. On the other hand, SD functions on a AWS Lightsail instance with 512MB RAM and 2GB swap configured, but that Lightsail instance doesn't have enough CPU credits to operate SD for more than a few hours (and more *cannot* be purchased). On yet another hand, a t4g.nano, which has the same 512MB of RAM and 2GB of swap, but 2 vCPU compared to 1 vCPU for the low-end Lightsail, can be configured in unlimited mode with respect to CPU Credit usage, so can run SD indefinitely, just with *potential* substantial CPU credit charges if running full-time. The T4g.nano can also be significantly less expensive (~50%) than the lowest-end Lightsail, if run as a standby SD instance and the T4g.nano has been purchased as a reserved instance.
+
+#### To set-up a AWS EC2 instance for SD you can do the following:
+Note: This installs Python 3.11, which has significant performance improvements over earlier versions. It's expected that you will use the `python3.11` and `pip3.11` commands anywhere the `python3` and `pip3` commands are stated in other sections below. You can make that the default for the shell by adding the aliases:
+```
+alias python3='python3.11'
+alias pip3='pip3.11'
+```
+
 * Create the EC2 instance ([launch a AWS instance tutorial](https://aws.amazon.com/getting-started/tutorials/launch-a-virtual-machine/))
   * Create an AWS account (address, verifiable phone number, and credit card required) and Sign-in to the AWS console.
   * Click "Launch Instance ->"
-  * Click "Select" for "Amazon Linux 2 AMI (HVM), SSD Volume Type - ami-0277b52859bac6f4b" (the first one in the Amazon Machine Image (AMI) list)
+  * Click "Select" for "Amazon Linux 2023 AMI - ami-06d4b7182ac3480fa (64-bit (x86)) / ami-0090be1905998682a (64-bit (Arm))", which is the first one in the Amazon Machine Image (AMI) list.
     * You can pick any flavor of Linux you're familiar with, just remember to substitute installation commands for the correct package manager. For example, the above version of Linux uses `yum`. Other versions may use `apt-get`, `rpm`, or `pacman` etc. In addition, other versions of Linux may already have versions of some of the packages installed in the commands below, or may be missing yet other packages. The commands listed below were only tested in the AMI mentioned above. <!-- Other than being the first AMI in the list and a very basic Linux install, there's really nothing special about the AMI selected above. It is the one with which the commands below have been tested, so if you change this choice, then please test and/or change the commands listed below. If you do change the AMI mentioned above, it's a good idea to keep it to one that's eligible for the AWS Free Tier and one that permits per-second billing, rather than per-hour billing.-->
   * Click "Review and Launch"
   * Click "Launch"
@@ -62,17 +70,16 @@ To set-up a AWS EC2 instance for SD you can do the following:
       sudo sh -c 'echo "/swapfile swap swap defaults 0 0" >> /etc/fstab'
       sudo yum -y install gcc
       sudo yum -y install git
-      sudo yum -y install python37
-      sudo yum -y install python3-devel
-      sudo python3 -m pip install pip --upgrade
+      sudo yum -y install python3.11 python3.11-devel python3.11-pip python3.11-wheel
+      sudo python3.11 -m pip install pip --upgrade
       
-      git clone https://github.com/Charcoal-SE/SmokeDetector.git
+      git clone --depth=100 --no-single-branch https://github.com/Charcoal-SE/SmokeDetector.git
       cd SmokeDetector
       git config user.email "smokey@erwaysoftware.com"
       git config user.name "SmokeDetector"
       git checkout deploy
-      sudo /usr/local/bin/pip3 install -r requirements.txt --upgrade
-      pip3 install --user -r user_requirements.txt --upgrade
+      sudo /usr/local/bin/pip3.11 install -r requirements.txt --upgrade
+      pip3.11 install --user -r user_requirements.txt --upgrade
 
 * Create the "config" file
   * See [The "config" file with MS](#the-config-file-with-ms) above if you are going to use this SD instance with metasmoke.
@@ -80,7 +87,7 @@ To set-up a AWS EC2 instance for SD you can do the following:
 
 ## Running SmokeDetector
 To run, use `python3 nocrash.py`, or `python3 nocrash.py standby` (preferably in a daemon-able mode, like a `screen` session).
-You can also use `python3 ws.py`, but then SmokeDetector will be shut down after 6 hours;
+You can also use `python3.11 ws.py`, but then SmokeDetector will be shut down after 6 hours;
 when running from `nocrash.py`, `ws.py` will automatically be restarted.
 (This is to be sure that closed WebSockets, if any, are reopened.)
 
