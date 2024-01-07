@@ -61,8 +61,8 @@ These commands can be executed by everyone.
 - `!!/willbenotified <chatroom_ID_number> <site_domain>` — Reports whether you will be pinged, in the given room, about spam on the given site.
 - `!!/allnotificationsites <chatroom_ID_number>` — Shows all sites that you will be pinged for in the given room.
 - `!!/scan <post URL 1> [<post URL 2> [...<post URL 5>]] ["custom scan reason"]` — Directs SmokeDetector to scan a post. This is useful when you're not sure if a post is spam and don't want to report it. Smokey will go through all the usual processes of scanning a post and report it if it's spam, and will tell you that it's not spam otherwise. If you're sure it's spam but it isn't being caught, use `!!/report` instead. A custom scan reason may be supplied. If you include a custom reason, it's required to be enclosed in double quotation marks (e.g. `"custom scan reason"`).
-- `!!/deobfuscate-number <pattern>` — Show the result of deobfuscating the number pattern.
-- `!!/normalize-number <pattern>` — Show the number normalizations for a number pattern.
+- `!!/deobfuscate-number <pattern>` — Show the result of homoglyph deobfuscating the number pattern. This returns the pattern after performing the homoglyph substitutions which SmokeDetector uses for testing numbers. Given that just the homoglyph substitutions is not what people are typically looking for, it also returns the pattern with fist homoglyph substitutions and then normalized, which is what SmokeDetector actually uses to test against for "deobfuscated" numbers.
+- `!!/normalize-number <pattern>` — Show the number normalizations for a number pattern. This returns the pattern with all non-ASCII number characters removed (i.e., it removes `[^0-9]`).
 
 ## Commands as reply for everyone
 
@@ -181,8 +181,8 @@ To indicate that the number is NOT a NANP number, you can
 ##### How are number entries checked?
 The number entries are checked for in the test text in three different ways:
 1. An exact match. In order for a "number" to make an exact match, the pattern must begin with a digit or up to two of +,(,[, or { immediately followed by a digit. When adding new entries, they will be checked to verify that an exact match can be made. However, while it's preferred that entries be in a format compatible with making an exact match, it's not necessary for that to be the case, so you can use `-force` to add an entry which won't be able to make an exact match.
-2. Normalized. The entry is reduced to just numbers. The text being tested is reduced to just numbers with sequences between 6 and 20 digits (inclusive).
-3. Deobfuscated. The entry is reduced to just numbers. The characters in the text being tested is translated from a substantial number of Unicode characters which are sometimes used to obfuscate the representation of numbers into numbers and then reduced to just number sequences with between 6 and 20 digits (inclusive).
+2. Normalized. The entry itself is reduced to just ASCII numbers. The text being tested is reduced to just ASCII numbers with sequences between 6 and 20 digits (inclusive), where a "sequence" is all groups of ASCII-number characters separated by non-digit characters.
+3. Deobfuscated. The entry itself is reduced to just ASCII numbers. The characters in the text being tested first are translated from a substantial number of Unicode characters which are sometimes used to obfuscate the representation of numbers into ASCII numbers (i.e., number homoglyphs are converted to their equivalent ASCII-number characters) and then that text is reduced to just number sequences with between 6 and 20 digits (inclusive), where a "sequence" is all groups of ASCII-number characters separated by the remaining non-digit characters.
 
 ##### Commands
 - `!!/watch-number <number text>` - Adds a number to the [watched number list](https://github.com/Charcoal-SE/SmokeDetector/blob/master/watched_numbers.txt). The text may contain non-number characters and is tested verbatim against potential spam. In addition, it's tested "normalized", which is with both the watched number text and the post reduced to numbers.
