@@ -1,4 +1,6 @@
-SocketScience is SmokeDetector's internal library to allow for direct communication between instances. We use this instead of a more obvious solution like websockets because it doesn't require any special considerations or configuration from hosts: whereas websockets would require hosts to open a port, SocketScience uses chat - which every instance is already connected to.
+SocketScience is currently disabled.
+
+SocketScience is SmokeDetector's internal library to allow for direct communication between instances. We use this instead of a more obvious solution like WebSockets because it doesn't require any special considerations or configuration from hosts: whereas WebSockets would require hosts to open a port, SocketScience uses chat - which every instance is already connected to.
 
 SocketScience has two primary use-cases:
 
