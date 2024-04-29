@@ -21,6 +21,10 @@ The keyword blacklist is maintained in the [SmokeDetector GitHub repository](htt
 #### Numbers Blacklist
 Similar to blacklisted keywords, but for numbers which the spammer intends to be interpreted by a human as a number (i.e. not for numbers used in URLs, where it is primarily interpreted by a machine). This list is primarily intended for phone numbers, but is not exclusive to only phone numbers. These are *not* regular expressions. They are just text. Entries are tested both verbatim and with a moderate amount of obfuscation intended to obfuscate numbers removed from the posts.
 
+Searches on metasmoke in order to determine TP and FP should generally use the search that results from the [Loose Number Search on MS bookmarklet](https://chat.stackexchange.com/transcript/11540?m=64703283#64703283). However, that search is imperfect, so arguments can be made for including more results or excluding some of the results, if the results wouldn't be detected by the numbers detection.
+
+Numbers which are substantially repetitive or which contain incrementing or decrementing patterns should not be added to this list, as they can result in too many FP. Such numbers should be added to the keyword lists in forms that are more restrictive than the numbers detection uses. The real-world examples we have of such problematic numbers are `222333444`,  `53535353`,  and `+91 123456789` which ended up being [31 Total / 3 TP (9.68% TP) / 28 FP / 0 NAA](https://m.erwaysoftware.com/search?why_is_regex=1&why=%28%3Fsi%29%5E%28%3F%3D.*%3FPotentially+bad+keyword+in+%28%3F%3Atitle%7Cusername%7Cbody%7Canswer%29%5B%5E%5Cn%5Cr%5D*%3F%5Cbfound%5Cs*%28%3F%3Averbatim%7Cnormalized%7Cobfuscated%29%29%28%3F%3D.*%3F%5Cb%28%3F%3A222333444%7C53535353%7C91123456789%7C91+123456789%29+found%29) compared to the [99.61% TP of all other entries that have been on the numbers watchlist](//m.erwaysoftware.com/search?why_is_regex=1&why=%28%3Fsi%29%5E%28%3F%3D.%2A%3FPotentially+bad+keyword+in+%28%3F%3Atitle%7Cusername%7Cbody%7Canswer%29%5B%5E%5Cn%5Cr%5D%2A%3F%5Cbfound%5Cs%2A%28%3F%3Averbatim%7Cnormalized%7Cobfuscated%29%29%28%3F%21.%2A%3F%5Cb%28%3F%3A222333444%7C53535353%7C91123456789%7C91+123456789%29+found%29).
+
 #### Blacklisted Users
 Each SmokeDetector instance maintains a very dynamic list of users which are "blacklisted". Users are added to the user blacklist when a post they created receives <code>tp<strong>u</strong></code> feedback. Users are removed from the user blacklist when a post they created is given `fp` feedback (not to be confused with `fpu` feedback which adds a user to the username whitelist). Users can also be manually added to the user blacklist with `!!/adblu`, or removed with `!!/rmblu`.
 
@@ -35,6 +39,8 @@ The list of watched expressions is maintained in the [SmokeDetector GitHub repos
 
 #### Watched Numbers
 Similar to watched expressions, but for numbers which the spammer intends to be interpreted by a human as a number (i.e. not for numbers used in URLs, where it is primarily interpreted by a machine). This list is primarily intended for phone numbers, but is not exclusive to only phone numbers. These are *not* regular expressions. They are just text. Entries are tested both verbatim and with a moderate amount of obfuscation intended to obfuscate numbers removed from the posts.
+
+See [Numbers Blacklist](#numbers-blacklist) above for detailed information about searching on MS for these numbers and about the fact that numbers which are substantially repetitive or which contain incrementing or decrementing patterns should not be added to this list.
 
 ## Rules for Blacklisting and Watching
 
@@ -61,8 +67,11 @@ The general target for %TP is in 95%+ range (with some detection reasons below t
   * The entry must meet the general true positive and false positive requirements ([above](#general-true-positive-and-false-positive-requirements)).
 
 #### Blacklisted numbers:
-* Reserved for numbers which we are highly confident are used only in spam. You may add a number to this list if the following is true:
-  * The entry for the number must meet the general true positive and false positive requirements ([above](#general-true-positive-and-false-positive-requirements)).
+* Reserved for human-interpreted numbers which we are highly confident are used only in spam. You may add a number to this list if it is not a repetitive pattern or an incrementing or decrementing sequence (see [above](#numbers-blacklist) for examples) and at least one of the following is true:
+  * The entry for the number meets the general true positive and false positive requirements ([above](#general-true-positive-and-false-positive-requirements)).
+  * The entry has at least two true positive hits on metasmoke, with no false positive hits; and at least one of those true positive hits is both below the default autoflagging threshold weight (currently, 280) and is not older than six months; and there is no occurrence of the number on Stack Exchange in reasonable searches.
+  * There are more than five hits on metasmoke in the last six months, and no false positives; and there is no occurrence of the number on Stack Exchange in reasonable searches.
+  * Phone numbers used in posts which are part of an actual spam wave may be blacklisted upon first TP occurrence, as long as there are no false positives; and there is no occurrence of the number on Stack Exchange in reasonable searches.
 
 #### Blacklisted usernames:
 * Reserved for usernames which we are *highly* confident that are used only in spam.  You may add a username to this list if all the following are true:
