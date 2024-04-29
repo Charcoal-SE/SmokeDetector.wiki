@@ -49,10 +49,10 @@ We have established the following rules for watching and blacklisting.
 ### General true positive and false positive requirements
 A primary goal of the blacklists is to have a very high percentage of true positive (TP) detections. While it's impossible to *know* what will happen in the future, the following general criteria for existing TP and false positive (FP) detections are used to make it much more likely that entries which are added to the blacklists will be seen only in TP posts in the future.
 * At least *one of* the following for the entry is true:
-  * There are at least five true positive hits in metasmoke, with no false positive hits; and at least one of those true positive hits is both below the default autoflagging threshold weight (currently, 280) and is not older than six months.
-  * There are at least three hits in metasmoke, with no false positives, *and* it is part of a [preexisting campaign](#preexisting-campaign). (See below.)
-  * There are more than twenty hits in the last six months, and no false positives.
-  * There are recent hits, and more than 30 hits overall, and no false positives.
+  * There are at least five true positive hits on metasmoke, with no false positive hits on metasmoke; and at least one of those true positive hits is both below the default autoflagging threshold weight (currently, 280) and is not older than six months.
+  * There are at least three true positive hits on metasmoke, with no false positives on metasmoke, *and* it is part of a [preexisting campaign](#preexisting-campaign). (See below.)
+  * There are more than twenty true positive hits on metasmoke in the last six months, and no false positives.
+  * There are recent true positive hits on metasmoke, and more than 30 true positive hits on metasmoke overall, and no false positives on metasmoke.
 
 The general target for %TP is in 95%+ range (with some detection reasons below this). Existing blacklist entries which have a %TP rate notably below the overall %TP for the detection reason in which they are included should be either A) adjusted to improve their %TP (i.e. reject more FP posts), or B) moved to the watchlist.
 
@@ -69,9 +69,9 @@ The general target for %TP is in 95%+ range (with some detection reasons below t
 #### Blacklisted numbers:
 * Reserved for human-interpreted numbers which we are highly confident are used only in spam. You may add a number to this list if it is not a repetitive pattern or an incrementing or decrementing sequence (see [above](#numbers-blacklist) for examples) and at least one of the following is true:
   * The entry for the number meets the general true positive and false positive requirements ([above](#general-true-positive-and-false-positive-requirements)).
-  * The entry has at least two true positive hits on metasmoke, with no false positive hits; and at least one of those true positive hits is both below the default autoflagging threshold weight (currently, 280) and is not older than six months; and there is no occurrence of the number on Stack Exchange in reasonable searches.
-  * There are more than five hits on metasmoke in the last six months, and no false positives; and there is no occurrence of the number on Stack Exchange in reasonable searches.
-  * Phone numbers used in posts which are part of an actual spam wave may be blacklisted upon first TP occurrence, as long as there are no false positives; and there is no occurrence of the number on Stack Exchange in reasonable searches.
+  * The entry has at least two true positive hits on metasmoke, with no false positive hits on metasmoke; and at least one of those true positive hits is both below the default autoflagging threshold weight (currently, 280) and is not older than six months; and there is no occurrence of the number on Stack Exchange in reasonable searches.
+  * There are more than five true positive hits on metasmoke in the last six months, and no false positives on metasmoke; and there is no occurrence of the number on Stack Exchange in reasonable searches.
+  * Phone numbers used in posts which are part of an actual spam wave may be blacklisted upon first true positive occurrence, as long as there are no false positives on metasmoke; and there is no occurrence of the number on Stack Exchange in reasonable searches.
 
 #### Blacklisted usernames:
 * Reserved for usernames which we are *highly* confident that are used only in spam.  You may add a username to this list if all the following are true:
