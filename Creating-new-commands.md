@@ -46,6 +46,7 @@ To tweak the settings of your command, you have to edit the parameters inside `@
     if not is_privileged(msg.owner, msg.room):
       raise CmdException(GlobalVars.not_privileged_warning)
     return "Hello"
+  ```
 
 - `aliases` - an array of strings: In addition to the function name, the function will be executed if the command is equal to the alias.
 
