@@ -79,6 +79,13 @@ The general target for %TP is in 95%+ range (with some detection reasons below t
   * The entry for the username must *at least* meet the general true positive and false positive requirements ([above](#general-true-positive-and-false-positive-requirements)). In general, username blacklist entries should substantially exceed these requirements.
   Blacklisting (or even watching) a username should be substantially more rare than adding entries for other types of content. It is quite harmful to innocent users if their posts are routinely detected just because of the username which they have chosen. When an entries targeting usernames gets a false positive, it should be reviewed to see if it can be adjusted to not detect the FP. If it can't be adjusted, then the report should get `fpu` feedback in order to whitelist the user from username detections. However, `fpu` feedback does not fully exempt users from such detections. It only prevents reporting if the only thing the post was detected for were detections in the username.
 
+#### Recommendations before Watching an item:
+Unless a post is _**obvious**_ spam, we would recommend to check a few things before you add a watch. It can be hard to keep up with new terms, libraries and new projects (nuget, chocolatey, mustache, etc.).
+* Search for the URL or keyword on [Stack Exchange](https://stackexchange.com/).
+  * Use `url:example.com` in the search bar for a website.
+  * Search a keyword on its own or use `"key word"` if it's multiple words, otherwise it will search for all words, which can give unfortunate results.
+* Check currently [open PRs](https://github.com/Charcoal-SE/SmokeDetector/pulls) and see if your watch might already be added.
+
 #### Watched keywords:
 * Anything is game, but be prepared to have it removed if circumstances require it.
   * We will be removing patterns periodically; you can reduce the risk of having useful patterns removed by proactively removing patterns you no longer are interested in, or which produce very uncertain value.
