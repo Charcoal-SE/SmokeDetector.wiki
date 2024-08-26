@@ -72,6 +72,8 @@ Posts that contain offensive language (e.g., expletives) are true positives if t
 
 An example of a repairable post is that some people use *f\*cking* as an emphatic synonym for *very*. Those posts usually can be salvaged by editing out the inappropriate language. In such cases, the appropriate feedback is `f`, as we [don't want a system-level block preventing these kind of posts](https://github.com/Charcoal-SE/SmokeDetector/issues/995#issuecomment-319727732). The word "salvaged" here means there would be something of value to the site after the offensive portion(s) were removed/rephrased. Yes, this guideline means posts that contain some minor offensive language are `fp`.
 
+Another example of a repairable post is that some people add random nonsense to the end of an otherwise fine post to meet character requirements. In these instances, a simple edit to remove the extra nonsense would "salvage" the post, so the appropriate feedback would be `f`.
+
 If there's no content to salvage, then `tp-` is appropriate&mdash;or `tpu-`, if you feel the post indicates the user may repeat similar content, such that we would want to block them at the system level.
 
 Note that the rules are different when a post is edited by its author in a way that is offensive; such cases should be handled as [self-vandalism](#self-vandalism). Basically, vandalism of a post that adds offensive language is `tp-`, as we would've wanted that edit to be blocked by the system.
