@@ -1,5 +1,12 @@
 # [Bookmarklets](https://en.wikipedia.org/wiki/Bookmarklet)
 This is a list of bookmarklets that are convenient for use with Charcoal.
+## WARNING
+Prior to copying and using any of the bookmarklets here:
+* Verify the history of this page and who edited it. If you don't trust the editors, don't trust the bookmarklets.
+* If you know JavaScript, it's a good idea to double-check the code.
+
+Clicking on a bookmarklet runs JavaScript in the current page. That means it's possible for the bookmarklet to do anything that code in that page can do. Thus, there are significant security concerns for bookmarklets and you need to trust the bookmarklet code. As things are currently set up, changes to this page are **not secure**, so you need to verify that the code hasn't been nefariously changed.
+
 ## What are bookmarklets
 Bookmarklets are relatively small amounts of JavaScript code that are stored in a browser bookmark. When the bookmark is clicked, the JavaScript is run in the current page. The advantages of using a bookmarklet, rather than a userscript include:
 * Can be used in all browsers, even when the browser doesn't support browser extensions. Creating the bookmarklets may be inconvenient in some browsers.
