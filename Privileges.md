@@ -27,7 +27,7 @@ Moderators can also see additional information on their [site dashboard](https:/
 
 Moderators and Community Managers are routinely given both the [Flagger](https://charcoal-se.org/smokey/Privileges#flagger-ms) and [Reviewer](https://charcoal-se.org/smokey/Privileges#reviewer-ms) roles on metasmoke. Granting those roles is, however, a manual process and mistakes or oversights happen. If you are a moderator or Community manager and don't have those roles, please feel free to ping a [metasmoke administrator](https://charcoal-se.org/people#admins) in the [Charcoal HQ](https://chat.stackexchange.com/rooms/11540/charcoal-hq) chat room.
 
-<sup>Diamond-based privileges apply to any room you have a diamond in. This means, in effect, they extend across one entire chat server (two if you're an SO or MSE mod; three if you're an SO _and_ MSE mod - looking at you, ChrisF). Diamond privileges _do not inherit_ like normal privileges do - if your privileges in CHQ are based on your diamond, they will not inherit to Tavern on the Meta.</sup>
+<sup>Diamond-based privileges apply to any room you have a diamond in. This means, in effect, they extend across one entire chat server (two if you're an SO or MSE mod; three if you're an SO _and_ MSE mod). Diamond privileges _do not inherit_ like normal privileges do - if your privileges in CHQ are based on your diamond, they will not inherit to Tavern on the Meta.</sup>
 
 ## Privilege Levels
 
