@@ -20,7 +20,7 @@ This is a list of _Stack Exchange_ chat rooms where SmokeDetector posts reports,
  - **Spanish Language:** [La Tertulia](https://chat.stackexchange.com/rooms/46061/la-tertulia)
  - **Stack Apps:** [Stack Apps](https://chat.stackexchange.com/rooms/27/stack-apps)
  - **Stack Overflow:** [SO Close Vote Reviewers](http://chat.stackoverflow.com/rooms/41570/so-close-vote-reviewers) \*\*\* \*\*\*\*
- - **Stack Overflow:** [SOBotics](http://chat.stackexchange.com/rooms/111347/sobotics)
+ - **Stack Overflow:** [SOBotics](http://chat.stackoverflow.com/rooms/111347/sobotics)
  - **Stack Overflow in Russian:** [Ru.SO General Room](http://chat.stackexchange.com/rooms/22462/stack-overflow--)
  - **Science Fiction & Fantasy:** [The Restaurant at the End of the Universe](https://chat.stackexchange.com/rooms/58631/the-restaurant-at-the-end-of-the-universe) ***
  - **Science Fiction & Fantasy:** [SFF community cleanup room](https://chat.stackexchange.com/rooms/59281/sff-community-cleanup-room)
