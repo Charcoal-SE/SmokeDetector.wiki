@@ -1,4 +1,4 @@
-SmokeDetector is a headless chatbot that detects spam and posts it to chatrooms.
+__SmokeDetector is a headless chatbot that detects spam and posts it to chatrooms.
 
 It uses [ChatExchange](https://github.com/Manishearth/ChatExchange) and takes questions and answers from [the Stack Exchange realtime tab](https://stackexchange.com/questions?tab=realtime). For more information on how it works, see our website at [charcoal-se.org](https://charcoal-se.org/).
 
@@ -43,6 +43,6 @@ It uses [ChatExchange](https://github.com/Manishearth/ChatExchange) and takes qu
 
  - For information on our **build process**, see [Build Infrastructure](Build-Infrastructure).
 
- - For instructions on **setting up and running Smoke Detector**, see [set up and run SmokeDetector](Set-Up-and-Run-SmokeDetector).
+ - For instructions on **setting up and running Smoke Detector**, see [set up and run ]().
 
- - For information on the **data stored by a SmokeDetector instance, see [Data stored by a SmokeDetector instance](Data-stored-by-a-SmokeDetector-instance).
+ - For information on the **data stored by a  instance, see [Data stored by a  instance]().
