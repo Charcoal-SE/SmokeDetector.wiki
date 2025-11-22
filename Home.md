@@ -45,4 +45,4 @@ It uses [ChatExchange](https://github.com/Manishearth/ChatExchange) and takes qu
 
  - For instructions on **setting up and running Smoke Detector**, see [set up and run SmokeDetector](Set-Up-and-Run-SmokeDetector).
 
- - For information on the **data stored by a SmokeDetector instance**, see [Data stored by a SmokeDetector instance](Data-stored-by-a-SmokeDetector-instance).
+ - For information on the **data stored by a SmokeDetector instance, see [Data stored by a SmokeDetector instance](Data-stored-by-a-SmokeDetector-instance).
